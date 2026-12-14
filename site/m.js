@@ -20,8 +20,13 @@ body.touch{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
 #tc #tzoom{width:56px;height:56px;right:calc(112px + env(safe-area-inset-right));bottom:calc(96px + env(safe-area-inset-bottom))}
 #tc #tmel{width:56px;height:56px;right:calc(208px + env(safe-area-inset-right));bottom:calc(28px + env(safe-area-inset-bottom));background:#2f5fb0a0}
 #tc #tcro{width:50px;height:50px;right:calc(186px + env(safe-area-inset-right));bottom:calc(100px + env(safe-area-inset-bottom));font-size:10px}
-#tc #tbuy{width:auto;height:48px;padding:0 16px;border-radius:24px;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));background:#ffd400d0;color:#1a1a1a;border-color:#fff;display:none}
-#tc #tpause{width:44px;height:44px;border-radius:10px;left:calc(12px + env(safe-area-inset-left));top:calc(76px + env(safe-area-inset-top));font-size:18px}
+#tc #tgren{width:56px;height:56px;right:calc(24px + env(safe-area-inset-right));bottom:calc(198px + env(safe-area-inset-bottom));background:#f3ead2b0;color:#1a1a1a;font-size:11px}
+#tc #tpow{width:62px;height:62px;right:calc(196px + env(safe-area-inset-right));bottom:calc(168px + env(safe-area-inset-bottom));background:#2a9d4ab0;border-color:#9dffb0;font-size:10px;display:none}
+#tc #tpow.cd{background:#0006;border-color:#fff3;color:#fff8}
+#tc #tswap{width:56px;height:56px;right:calc(104px + env(safe-area-inset-right));bottom:calc(168px + env(safe-area-inset-bottom));display:none;font-size:11px}
+#tc #tshop{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));display:none;gap:8px}
+#tc #tshop .b{position:static;width:auto;height:48px;padding:0 14px;border-radius:24px;background:#ffd400d0;color:#1a1a1a;border-color:#fff;font-size:11px;white-space:nowrap}
+#tc #tpause{width:44px;height:44px;border-radius:10px;left:calc(12px + env(safe-area-inset-left));top:calc(108px + env(safe-area-inset-top));font-size:18px}
 #tc #jb{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid #fff6;background:#0004;display:none;pointer-events:none}
 #tc #jk{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fffa;box-shadow:0 0 10px #0008}
 #tc #jhint{position:absolute;left:calc(28px + env(safe-area-inset-left));bottom:calc(28px + env(safe-area-inset-bottom));width:110px;height:110px;border-radius:50%;border:2px dashed #fff4;display:grid;place-items:center;font:800 11px Figtree,sans-serif;color:#fffa;text-align:center;pointer-events:none}
@@ -38,10 +43,10 @@ body.touch #vhint{display:none!important}
 @media (max-height:520px){body.touch h1{font-size:34px}body.touch #sub{font-size:14px;margin-bottom:10px}body.touch #heroes canvas{width:56px;height:56px}body.touch #heroes button{padding:6px}}`;
 document.head.appendChild(css);
 const kh=document.getElementById('keys');
-if(kh){const p=document.createElement('p');p.id='thelp';p.style.cssText='font-size:14px;color:#cfe0d7;margin:0 0 16px';p.textContent='Sur téléphone : pouce gauche pour avancer (pousse à fond pour courir), glisse à droite pour viser, gros bouton rouge pour tirer, bouton bleu pour frapper. Joue à l’horizontale.';kh.after(p)}
+if(kh){const p=document.createElement('p');p.id='thelp';p.style.cssText='font-size:14px;color:#cfe0d7;margin:0 0 16px';p.textContent='Sur téléphone : pouce gauche pour avancer (pousse à fond pour courir), glisse à droite pour viser, gros bouton rouge pour tirer, bouton bleu pour frapper, bouton « Craie » pour lancer une grenade, bouton vert « Pouvoir » pour le pouvoir de ton perso. Joue à l’horizontale.';kh.after(p)}
 const nt=document.getElementById('note');if(nt)nt.textContent='Escaliers : marche sur les marches jaunes pour monter, bleues pour descendre. Distributeur : approche-toi et touche « Acheter ».';
 const tc=document.createElement('div');tc.id='tc';
-tc.innerHTML='<div id="jhint">Glisse ici<br>pour bouger</div><div id="jb"><div id="jk"></div></div><div class="b" id="tfire">Tir</div><div class="b" id="tjump">Saut</div><div class="b" id="trel">Rech.</div><div class="b" id="tzoom">Viser</div><div class="b" id="tmel">Coup</div><div class="b" id="tcro">Accr.</div><div class="b" id="tbuy">Acheter</div><div class="b" id="tpause" aria-label="Pause">❚❚</div>';
+tc.innerHTML='<div id="jhint">Glisse ici<br>pour bouger</div><div id="jb"><div id="jk"></div></div><div class="b" id="tfire">Tir</div><div class="b" id="tjump">Saut</div><div class="b" id="trel">Rech.</div><div class="b" id="tzoom">Viser</div><div class="b" id="tmel">Coup</div><div class="b" id="tcro">Accr.</div><div class="b" id="tgren">Craie</div><div class="b" id="tswap">Arme</div><div class="b" id="tpow">Pouvoir</div><div id="tshop"><div class="b" id="tbuy">Chargeur</div><div class="b" id="tbnade">Craie</div><div class="b" id="tbgun">Arme</div></div><div class="b" id="tpause" aria-label="Pause">❚❚</div>';
 document.body.appendChild(tc);
 const rot=document.createElement('div');rot.id='rot';rot.textContent='Tourne ton téléphone à l’horizontale pour jouer';document.body.appendChild(rot);
 const $=id=>document.getElementById(id),jb=$('jb'),jk=$('jk'),jh=$('jhint');
@@ -57,10 +62,15 @@ tc.addEventListener('touchstart',e=>{e.preventDefault();if(!st.on)return;
   if(b&&b.id==='tfire'){fireId=t.identifier;G.setMouse(true);b.classList.add('on');look.set(t.identifier,{x:t.clientX,y:t.clientY});continue}
   if(b&&b.id==='tjump'){keys.Space=true;b.classList.add('on');b.dataset.t=t.identifier;continue}
   if(b&&b.id==='trel'){G.doReload();continue}
-  if(b&&b.id==='tzoom'){zoomOn=!zoomOn;G.setZoom(zoomOn&&!!G.hero.wpn.zoom);continue}
+  if(b&&b.id==='tzoom'){zoomOn=!zoomOn;G.setZoom(zoomOn&&!!G.wpn.zoom);continue}
   if(b&&b.id==='tmel'){if(X.melee)X.melee();look.set(t.identifier,{x:t.clientX,y:t.clientY});continue}
   if(b&&b.id==='tcro'){keys.KeyC=!keys.KeyC;b.classList.toggle('on',!!keys.KeyC);continue}
   if(b&&b.id==='tbuy'){if(X.buy)X.buy();continue}
+  if(b&&b.id==='tbnade'){if(X.buyNade)X.buyNade();continue}
+  if(b&&b.id==='tbgun'){if(X.buyGun)X.buyGun();continue}
+  if(b&&b.id==='tgren'){if(X.throwNade)X.throwNade();continue}
+  if(b&&b.id==='tpow'){if(X.power)X.power();continue}
+  if(b&&b.id==='tswap'){if(X.swapNext)X.swapNext();continue}
   if(b&&b.id==='tpause'){stopAll();G.pause();continue}
   if(!move&&t.clientX<innerWidth*.42){move={id:t.identifier,x:t.clientX,y:t.clientY};jb.style.left=t.clientX+'px';jb.style.top=t.clientY+'px';jb.style.display='block';jk.style.transform='';if(!hintGone){hintGone=true;jh.style.display='none'}continue}
   look.set(t.identifier,{x:t.clientX,y:t.clientY})}},{passive:false});
@@ -78,8 +88,10 @@ document.getElementById('play').addEventListener('click',()=>{const d=document.d
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&st.on&&!st.dead){stopAll();G.pause()}});
 let wasOn=null,buyOn=null;
 (function sync(){const on=!!st.on;if(on!==wasOn){wasOn=on;tc.style.display=on?'block':'none';if(!on){stopAll();keys.KeyC=false;$('tcro').classList.remove('on')}if(on){zoomOn=false;G.setZoom(false)}}
- $('tzoom').style.display=G.hero.wpn.zoom?'grid':'none';rot.style.display=on&&innerHeight>innerWidth*1.1?'grid':'none';
- const nb=!!(on&&X.nearVend&&X.nearVend());if(nb!==buyOn){buyOn=nb;$('tbuy').style.display=nb?'grid':'none'}
- if(nb&&X.price)$('tbuy').textContent='Acheter · '+X.price()+' pièces';
+ $('tzoom').style.display=G.wpn.zoom?'grid':'none';rot.style.display=on&&innerHeight>innerWidth*1.1?'grid':'none';
+ const nb=!!(on&&X.nearVend&&X.nearVend());if(nb!==buyOn){buyOn=nb;$('tshop').style.display=nb?'flex':'none'}
+ if(nb&&X.price){$('tbuy').textContent='Chargeur · '+X.price();if(X.nprice)$('tbnade').textContent='Craie · '+X.nprice();if(X.gprice)$('tbgun').textContent=X.nextGun()+' · '+X.gprice()}
+ $('tswap').style.display=on&&X.slots&&X.slots()>1?'grid':'none';
+ {const hp=!!(on&&X.hasPower&&X.hasPower()),tp=$('tpow');tp.style.display=hp?'grid':'none';if(hp){const c=Math.ceil(st.pwCd||0),t=c>0?c+' s':'Pouvoir';if(tp.textContent!==t)tp.textContent=t;tp.classList.toggle('cd',c>0)}}
  requestAnimationFrame(sync)})();
 })();

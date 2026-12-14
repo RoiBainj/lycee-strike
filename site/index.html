@@ -35,7 +35,7 @@ if(!window.claude)window.claude={use:k=>k==='room'?Promise.resolve({join:n=>Prom
  const bufs=await Promise.all([0,1,2,3,4,5,6].map(i=>fetch('/g/p'+i).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()})));
  let html=await new Response(new Blob(bufs).stream().pipeThrough(new DecompressionStream('gzip'))).text();
  // point d'accès pour les commandes tactiles (m.js)
- html=html.replace('applyHero();hud();showLevels();\n}','applyHero();hud();showLevels();\nwindow.__ls={keys,st,get hero(){return hero},doReload,pause,setQ,setMouse(v){mouseDown=v;if(!v)st.fired=false},setZoom(v){zoomed=v},zoomed:()=>zoomed,setFallback(){fallback=true}};\n}').replace('</body>','<script src="/m.js"><\/script></body>');
+ html=html.replace(/applyHero\(\);hud\(\);showLevels\(\);\r?\n\}/,'applyHero();hud();showLevels();\nwindow.__ls={keys,st,get hero(){return hero},get wpn(){return WP()},doReload,pause,setQ,setMouse(v){mouseDown=v;if(!v)st.fired=false},setZoom(v){zoomed=v},zoomed:()=>zoomed,setFallback(){fallback=true}};\n}').replace('</body>','<script src="/m.js"><\/script></body>');
  // graphismes légers par défaut sur téléphone (modifiable dans le menu)
  try{if(matchMedia('(pointer:coarse)').matches&&!localStorage.getItem('ls-q'))localStorage.setItem('ls-q','lo')}catch(e){}
  document.open();document.write(html);document.close();
