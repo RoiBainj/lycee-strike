@@ -1,0 +1,19 @@
+# Map réaliste (branche map-realiste)
+
+## Départ (commit bab98f8), mesuré le 14/12/2026
+Banc : 5 vues fixes (couloir, salle F11, escalier A, gymnase = zone du boss, cour) avec 5 ennemis identiques.
+ms/image = 8 rendus complets puis glFinish (coût réel CPU+GPU). Mémoire : 430 géométries, 121 textures, 44 programmes, 23 Mo de tas JS.
+
+| Vue | PC haute ms / appels / triangles | PC basse ms / appels | Tél. haute ms / appels | Tél. basse ms / appels |
+|---|---|---|---|---|
+| couloir | 1.66 / 238 / 117 032 | 1.70 / 237 | 1.52 / 239 | 1.57 / 238 |
+| salle | 1.64 / 237 / 117 090 | 1.58 / 236 | 1.62 / 237 | 1.53 / 236 |
+| escalier | 1.43 / 196 / 114 406 | 1.38 / 195 | 1.31 / 196 | 1.36 / 195 |
+| gymnase | 1.54 / 199 / 109 388 | 1.41 / 198 | 1.37 / 199 | 1.37 / 198 |
+| cour | 1.39 / 186 / 107 930 | 1.28 / 185 | 1.25 / 186 | 1.31 / 185 |
+
+Captures : apercu/map/avant_* (vues) et avant_perso_* + avant_masque_* (gros plans des 12 persos).
+
+## Principe pour garder les personnages identiques
+Le rendu global (sortie linéaire, pas de tone mapping du renderer, passe finale) ne change pas. Le réalisme
+(PBR, environnement, courbe filmique, brume) est appliqué dans les matériaux du DÉCOR uniquement.
