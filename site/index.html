@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lycée Strike</title>
+<style>html,body{margin:0;height:100%;background:#0e1512;color:#f3ead2;font:18px system-ui,sans-serif;display:grid;place-items:center;text-align:center}</style></head>
+<body><p id="m">Chargement de Lycée Strike…</p>
+<script>
+// Multijoueur hors de claude.ai : serveur temps réel Supabase (WebSocket, marche en 4G, wifi, PC, Android, iPhone).
+// Chaque joueur diffuse son état dans le canal de la partie ; les autres le reçoivent par le serveur.
+const SB={url:'wss://mofjnfrucwdpzlbjusas.supabase.co/realtime/v1/websocket',key:'sb_publishable_HS9QwdW4jzGCWQAY_8Ayfw_0SFxwppO'};
+function sbRoom(name){
+ const topic='realtime:lycee-strike-'+String(name).toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40),obj=o=>o&&typeof o==='object'&&!Array.isArray(o);
+ const me='p'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+ let ws=null,joined=false,left=false,ref=0,jref='',mine={},cb=null,lost=null,all=Object.create(null),lastSent='',sentAt=0,hb=null,tick=null,retry=0,seen=0;
+ const emit=()=>{if(!cb)return;const t=Date.now(),peers=[{peer:me,sameTab:true,kind:'viewer',presence:mine}];
+  for(const id in all){if(t-all[id].t>6000){delete all[id];continue}peers.push({peer:id,sameTab:false,kind:'viewer',presence:all[id].p})}try{cb({peers})}catch(e){console.error(e)}};
+ const send=(event,payload,tp=topic)=>{if(ws&&ws.readyState===1){ref++;ws.send(JSON.stringify({topic:tp,event,payload,ref:String(ref),join_ref:tp===topic?jref:undefined}));return true}return false};
+ function connect(){if(left)return;joined=false;try{ws=new WebSocket(SB.url+'?apikey='+encodeURIComponent(SB.key)+'&vsn=1.0.0')}catch(e){return later()}
+  const w=ws;
+  w.onopen=()=>{if(w!==ws)return;ref++;jref=String(ref);w.send(JSON.stringify({topic,event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:''},private:false}},ref:jref,join_ref:jref}));
+   clearInterval(hb);hb=setInterval(()=>send('heartbeat',{},'phoenix'),20000)};
+  w.onmessage=ev=>{if(w!==ws)return;let m;try{m=JSON.parse(ev.data)}catch(e){return}if(!m||m.topic!==topic)return;
+   if(m.event==='phx_reply'&&m.ref===jref){if(m.payload&&m.payload.status==='ok'){joined=true;retry=0;lastSent='';sentAt=0}else{w.close()}return}
+   if(m.event==='broadcast'&&m.payload&&m.payload.event==='s'){const d=m.payload.payload;if(!obj(d)||typeof d.id!=='string'||d.id.length>40||d.id===me||!obj(d.p))return;
+    if(!(d.id in all)&&Object.keys(all).length>=31)return;all[d.id]={p:d.p,t:Date.now()};seen=Date.now()}
+   if(m.event==='phx_error'||m.event==='phx_close')w.close()};
+  w.onclose=()=>{if(w!==ws)return;joined=false;clearInterval(hb);if(!left){if(lost&&retry===2)try{lost()}catch(e){}later()}};
+  w.onerror=()=>{try{w.close()}catch(e){}}}
+ function later(){retry++;setTimeout(connect,Math.min(8000,400*retry+Math.random()*600))}
+ // envoi : ~10 fois/s quand on bouge, 2 fois/s à l'arrêt (économise le quota du serveur)
+ tick=setInterval(()=>{const t=Date.now();if(joined){const s=JSON.stringify(mine);if((s!==lastSent&&t-sentAt>=95)||t-sentAt>=500){if(send('broadcast',{type:'broadcast',event:'s',payload:{id:me,p:mine}})){lastSent=s;sentAt=t}}}emit()},50);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!left&&(!ws||ws.readyState>1))connect()});
+ connect();
+ return{presence(o){if(obj(o))mine=o;return Promise.resolve()},onPeers(f,l){cb=f;lost=l||null},leave(){left=true;clearInterval(tick);clearInterval(hb);try{send('phx_leave',{});ws&&ws.close()}catch(e){}ws=null;return Promise.resolve()}}}
+if(!window.claude)window.claude={use:k=>k==='room'?Promise.resolve({join:n=>Promise.resolve(sbRoom(n))}):Promise.reject(new Error('indisponible'))};
+(async()=>{try{
+ const bufs=await Promise.all([0,1,2,3,4,5,6].map(i=>fetch('/g/p'+i).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()})));
+ let html=await new Response(new Blob(bufs).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+ // point d'accès pour les commandes tactiles (m.js)
+ html=html.replace('applyHero();hud();showLevels();\n}','applyHero();hud();showLevels();\nwindow.__ls={keys,st,get hero(){return hero},doReload,pause,setQ,setMouse(v){mouseDown=v;if(!v)st.fired=false},setZoom(v){zoomed=v},zoomed:()=>zoomed,setFallback(){fallback=true}};\n}').replace('</body>','<script src="/m.js"><\/script></body>');
+ // graphismes légers par défaut sur téléphone (modifiable dans le menu)
+ try{if(matchMedia('(pointer:coarse)').matches&&!localStorage.getItem('ls-q'))localStorage.setItem('ls-q','lo')}catch(e){}
+ document.open();document.write(html);document.close();
+}catch(e){document.getElementById('m').textContent='Impossible de charger le jeu sur ce navigateur. Essaie avec un Chrome, Edge, Firefox ou Safari récent.'}})();
+</script></body></html>
