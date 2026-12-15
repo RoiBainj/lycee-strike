@@ -346,6 +346,22 @@ function facade(key,win){const r=srnd(win?51:52),b='#d6c3a0';
    g.fillStyle=col('#e8e2d4','rgb(120,120,120)','#888');for(const fx of[0,1/3,2/3,1])g.fillRect(x0+(x1-x0)*fx-2,y0,4,y1-y0);for(const fy of[0,.28,1])g.fillRect(x0,y0+(y1-y0)*fy-2,x1-x0,4)}};
  const A=gcv(N,g=>draw(g,'a')),Rg=gcv(N,g=>draw(g,'r')),Hc=gcv(N,g=>draw(g,'h'));
  PBRT[key]={map:cvTex(A),rough:cvTex(Rg),nrm:nrmTex(Hc,2),r:1,m:0}}
+// petits détails muraux : radiateur à ailettes, horloge, affiches (purement visuels, plaqués contre les murs)
+// atlas 4×2 cases de 128 px : 0 radiateur, 1 horloge, 2-5 affiches, 6 plinthe → un seul matériau, un seul appel de dessin
+const DECO={rad:0,clk:1,post0:2,post1:3,post2:4,post3:5,pl:6},DECOC=[];
+function deco(key,r,draw){DECOC[DECO[key]]=draw}
+function decoTex(){
+ deco('rad',.5,g=>{g.fillStyle='#e9e7df';g.fillRect(0,0,128,128);for(let x=4;x<128;x+=9){g.fillStyle='rgba(0,0,0,.22)';g.fillRect(x,6,2,116);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(x+2,6,1,116)}g.fillStyle='rgba(0,0,0,.25)';g.fillRect(0,0,128,5);g.fillRect(0,123,128,5)});
+ deco('clk',.35,g=>{g.fillStyle='#2b2b2b';g.fillRect(0,0,128,128);g.fillStyle='#f4f2ea';g.beginPath();g.arc(64,64,56,0,7);g.fill();g.fillStyle='#222';for(let i=0;i<12;i++){const a=i*Math.PI/6;g.save();g.translate(64+Math.sin(a)*47,64-Math.cos(a)*47);g.rotate(a);g.fillRect(-2,-6,4,i%3?8:12);g.restore()}
+  g.lineCap='round';g.strokeStyle='#111';g.lineWidth=5;g.beginPath();g.moveTo(64,64);g.lineTo(64+26,64-14);g.stroke();g.lineWidth=3;g.beginPath();g.moveTo(64,64);g.lineTo(64-8,64-42);g.stroke();g.strokeStyle='#c0392b';g.lineWidth=1.5;g.beginPath();g.moveTo(64,64);g.lineTo(64+20,64+38);g.stroke()});
+ const P=[['#1f5f8b','#f2c14e','BAC BLANC','lundi 8h'],['#2e7d4f','#ffffff','CDI','silence !'],['#8b2f3a','#f6e7c8','FOYER','club échecs'],['#3b3f58','#9fd3c7','ORIENTATION','Parcoursup']];
+ P.forEach((c,i)=>deco('post'+i,.8,g=>{g.fillStyle='#f6f4ee';g.fillRect(0,0,128,128);g.fillStyle=c[0];g.fillRect(6,6,116,70);g.fillStyle=c[1];g.beginPath();g.arc(92,40,22,0,7);g.fill();
+  g.fillStyle='#fff';g.font='bold 15px sans-serif';g.fillText(c[2],12,30);g.fillStyle='#333';g.font='12px sans-serif';g.fillText(c[3],10,96);g.fillStyle='rgba(0,0,0,.25)';for(let y=104;y<120;y+=5)g.fillRect(10,y,70+((y*7)%30),2);
+  g.fillStyle='#c9c4b5';g.fillRect(58,0,12,5)}));
+ deco('pl',.6,g=>{g.fillStyle='#4b4741';g.fillRect(0,0,128,128);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(0,0,128,10)});
+ const A=document.createElement('canvas');A.width=512;A.height=256;const g=A.getContext('2d');
+ DECOC.forEach((f,i)=>{g.save();g.translate((i%4)*128,(i>>2)*128);g.beginPath();g.rect(0,0,128,128);g.clip();f(g);g.restore()});
+ PBRT.deco={map:cvTex(A),rough:null,nrm:null,r:.6,m:0}}
 // porte de classe : hublot vitré, poignée, plaque de propreté (blanc = teinté par la couleur de la porte)
 const DOORT=cvTex(gcv(256,(g)=>{g.fillStyle='#fff';g.fillRect(0,0,256,256);g.strokeStyle='rgba(0,0,0,.18)';g.lineWidth=3;g.strokeRect(18,14,220,228);
  g.fillStyle='#2f3d48';g.fillRect(84,30,88,70);g.fillStyle='rgba(170,200,225,.55)';g.fillRect(90,36,30,58);g.strokeStyle='#d9d9d9';g.lineWidth=5;g.strokeRect(84,30,88,70);
@@ -439,6 +455,19 @@ function mkGrid(lv){const g=[...Array(H)].map(()=>Array(W).fill('#')),rooms=[],s
  if(lv===0){set(30,5,'G');set(30,6,'G');for(let z=1;z<=10;z++)for(let x=31;x<=38;x++)set(x,z,'c');for(let x=32;x<=37;x++)set(x,1,'g');for(const[x,z]of[[34,4],[34,7],[36,5],[36,6],[37,9]])set(x,z,'b')}
  else{set(30,5,'O');set(30,6,'O')}
  return{g,rooms,vend:[(vx+.5)*S,vz===4?5*S+.42:7*S-.42,vz===4?1:-1]}}
+// détails plaqués sur une face de mur (épaisseur ≤ 4 cm, aucune collision ajoutée)
+function wallDeco(B,lv,ch,n,fx,fz,dx,dz,x,z){const rx=dz,rz=-dx,
+ at=(key,y,len,h,d,off=0)=>{const i=DECO[key],u0=(i%4)/4,u1=u0+.25,v1=1-(i>>2)/2,v0=v1-.5,e=.004,cx=fx+rx*off,cz=fz+rz*off,y0=y-h/2,y1=y+h/2,L2=len/2,
+   P=(s,dd,yy)=>[cx+rx*s*L2+dx*dd,yy,cz+rz*s*L2+dz*dd];
+  B.q('deco',P(-1,d+e,y0),P(1,d+e,y0),P(1,d+e,y1),P(-1,d+e,y1),[dx,0,dz],1,1,null,[u0,v0,u1,v1]);
+  if(d>.015)B.q('deco',P(-1,e,y1),P(1,e,y1),P(1,d+e,y1),P(-1,d+e,y1),[0,1,0],1,1,null,[u0,v1-.01,u1,v1])};
+ const room='rosvwABk'.includes(n),cor='.DG'.includes(n),h=(x*7+z*13+lv*5)%17;
+ if(ch!=='L')at('pl',.06,S,.12,.025);
+ if(ch==='O'&&(room||cor))at('rad',.42,S*.72,.55,.07);
+ if(ch!=='#')return;
+ if(room&&h%9===3)at('clk',2.35,.34,.34,.03);
+ else if(cor&&h%3===1)at('post'+(h%4),1.55,.52,.72,.008,(h%3-1)*.4);
+ else if(room&&h%4===2)at('post'+((h+1)%4),1.6,.5,.7,.008,.3)}
 function faceKey(lv,ch,n){
  if('.DG'.includes(n))return ch==='L'?'lock':ch==='O'?'endwin':'ex'.includes(ch)||ch==='n'?'c'+lv+ch:'c'+lv+'p';
  if('rosvw'.includes(n))return ch==='T'&&n==='r'?'rcT':ch==='O'?'rwin':'rc';
@@ -551,7 +580,8 @@ function addLevel(lv){const mk=mkGrid(lv),{g,rooms}=mk,grp=new THREE.Group();grp
      for(const ry of[.62,3.4,GH-.08])FB.box('k#5d6672',x0+S/2,ry,zf+sz*.07,S,.07,.1);continue}
     const key=faceKey(lv,ch,n),hh=n==='c'?WH*2.2:n==='y'?GH:WH,v=n==='y'?1:hh/WH;
     if(dx===1)WB.wall(key,[x1,0,z0],[x1,0,z1],hh,[1,0,0],v);else if(dx===-1)WB.wall(key,[x0,0,z1],[x0,0,z0],hh,[-1,0,0],v);
-    else if(dz===1)WB.wall(key,[x1,0,z1],[x0,0,z1],hh,[0,0,1],v);else WB.wall(key,[x0,0,z0],[x1,0,z0],hh,[0,0,-1],v)}continue}
+    else if(dz===1)WB.wall(key,[x1,0,z1],[x0,0,z1],hh,[0,0,1],v);else WB.wall(key,[x0,0,z0],[x1,0,z0],hh,[0,0,-1],v);
+    if(!'cgby'.includes(n))wallDeco(FB,lv,ch,n,x0+S/2+dx*S/2,z0+S/2+dz*S/2,dx,dz,x,z)}continue}
   const ao=[ao4(x,z),ao4(x+1,z),ao4(x+1,z+1),ao4(x,z+1)];FL.q(FLOORK(ch,lv),[x0,0,z0],[x1,0,z0],[x1,0,z1],[x0,0,z1],[0,1,0],1,1,ao);
   {const ch2=ch==='y'?GH:WH;if(!'cgb'.includes(ch))FL.q(LVC[lv].ceil,[x0,ch2,z0],[x1,ch2,z0],[x1,ch2,z1],[x0,ch2,z1],[0,-1,0],1,1,ao)}
   // au-dessus d'une entrée du gymnase : mur de WH à GH (sinon trou vers le vide)
@@ -586,7 +616,7 @@ const DOORG=new THREE.BoxGeometry(1.1,2.25,.06),VENDG=new THREE.PlaneGeometry(1,
 buildEnv();
 tiles('f0','#d3d4d1','#9d9e9a',4,11);tiles('f1','#8b837a','#5f5850',8,12);tiles('f3','#9aa3ab','#6f777e',4,13);tiles('f4','#a8927a','#7d6a55',4,14);
 tiles('fS','#dfe6ea','#a9b2b8',8,15);tiles('fA','#b4ae9f','#8a8476',2,16);tiles('fB','#4a5160','#30353f',2,17);tiles('fh','#bfc0bb','#8e8f8a',2,18);
-lino('fR','#a39d90',21);parquet('fG');beton('fc','#8d8f91',31);tiles('fK','#a39c8d','#6f6a5e',2,41);bois('k#d9b77a','#d9b77a',61);bois('k#c9a36a','#c9a36a',62);facade('fac',true);facade('facw',true);
+lino('fR','#a39d90',21);parquet('fG');beton('fc','#8d8f91',31);tiles('fK','#a39c8d','#6f6a5e',2,41);bois('k#d9b77a','#d9b77a',61);bois('k#c9a36a','#c9a36a',62);facade('fac',true);decoTex();facade('facw',true);
 for(let l=0;l<NL;l++)addLevel(l);
 buildLM();
 {const B=new Batch(),x1=30*S,z1=12*S,top=(NL-1)*LH+GH+.3,y0=WH*2.2-.2,u=z1/S,v=Math.round((top-y0)/S);

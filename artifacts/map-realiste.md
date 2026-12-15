@@ -39,3 +39,9 @@ Le rendu global (sortie linéaire, pas de tone mapping du renderer, passe finale
   façades Art déco de la cour (béton ocre, bandeau d'étage, grandes baies à meneaux, deux étages, d'après les ailes du lycée Jules Haag).
 - Filtrage anisotrope sur les textures du décor, seulement en qualité haute (rechargé au changement de qualité).
 - Qualité basse, même série, minimum de 4 mesures : départ 1.66 ms, maintenant 1.66 ms. Appels de dessin inchangés.
+
+## Étape 4a : détails muraux
+- Plinthes, radiateurs à ailettes sous les fenêtres, horloges dans les salles, affiches (bac blanc, CDI, foyer, orientation)
+  dans les couloirs et les salles. Plaqués contre les murs (≤ 7 cm), aucune collision ajoutée.
+- Tout est dans un seul atlas 512×256 et un seul matériau : +1 appel de dessin par niveau (premier essai à 7 matériaux : +7 appels, abandonné).
+- Gros plans : un écart passager sur Bertrand et Mme David venait d'une particule de poussière passée devant eux ; à la nouvelle capture, ils sont à ~3,4 comme les autres.
