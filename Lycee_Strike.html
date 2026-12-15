@@ -325,6 +325,31 @@ const WALLR=gcv(64,(g)=>{g.fillStyle='rgb(215,215,215)';g.fillRect(0,0,64,64);g.
 const WALLN=(()=>{const r=srnd(3);return nrmTex(gcv(N,(g)=>{g.fillStyle='#808080';g.fillRect(0,0,N,N);for(let i=0;i<900;i++){g.fillStyle=`rgba(${r()<.5?255:0},${r()<.5?255:0},${r()<.5?255:0},.05)`;g.beginPath();g.arc(r()*N,r()*N,2+r()*7,0,7);g.fill()}
  g.strokeStyle='rgba(40,40,40,.25)';g.lineWidth=.8;for(let i=0;i<5;i++){g.beginPath();const x=r()*N,y=r()*N*.6;g.moveTo(x,y);g.lineTo(x+r()*16-8,y+r()*5);g.stroke()}}),.9)})();
 const WALLRT=cvTex(WALLR);
+// bois des bureaux et des chaises : veinage, nœuds, vernis
+function bois(key,base,seed){const r=srnd(seed),c=new THREE.Color(base);
+ const A=gcv(N,(g)=>{g.fillStyle='#'+c.getHexString();g.fillRect(0,0,N,N);for(let i=0;i<70;i++){const y=r()*N;g.strokeStyle=`rgba(${r()<.5?'110,60,20':'255,230,190'},${.12+r()*.18})`;g.lineWidth=.6+r()*1.6;g.beginPath();g.moveTo(0,y);
+   g.bezierCurveTo(N*.3,y+r()*8-4,N*.6,y+r()*8-4,N,y+r()*6-3);g.stroke()}for(let i=0;i<2;i++){g.fillStyle='rgba(90,50,20,.25)';g.beginPath();g.ellipse(r()*N,r()*N,5,2.5,0,0,7);g.fill()}});
+ PBRT[key]={map:cvTex(A),rough:null,nrm:null,r:.45,m:0}}
+// façades Art déco de la cour (inspirées du lycée Jules Haag, années 1930) : béton ocre clair, bandeaux, grandes baies à meneaux
+function facade(key,win){const r=srnd(win?51:52),b='#d6c3a0';
+ const draw=(g,mode)=>{const col=(a,rr,h)=>mode==='a'?a:mode==='r'?rr:h;
+  g.fillStyle=col(b,'rgb(225,225,225)','#999');g.fillRect(0,0,N,N);
+  if(mode==='a'){for(let i=0;i<3500;i++){g.fillStyle=`rgba(${r()<.5?'90,70,40':'255,250,235'},${r()*.09})`;g.fillRect(r()*N,r()*N,1.6,1.6)}
+   for(let i=0;i<6;i++){g.fillStyle='rgba(70,60,45,.07)';g.fillRect(r()*N,N*.85,2+r()*6,N*.15)}}
+  // bandeau horizontal (dalle d'étage) et joints de banches
+  g.fillStyle=col('#c4ae86','rgb(200,200,200)','#bbb');g.fillRect(0,N*.86,N,N*.1);g.fillStyle=col('rgba(0,0,0,.18)','rgb(240,240,240)','#555');g.fillRect(0,N*.86,N,2);g.fillRect(0,N*.96,N,2);
+  g.fillRect(0,N*.42,N,1.2);g.fillRect(N*.5,0,1.2,N*.86);
+  if(win){const x0=N*.2,x1=N*.8,y0=N*.1,y1=N*.78;
+   g.fillStyle=col('#b29a72','rgb(200,200,200)','#666');g.fillRect(x0-5,y0-5,x1-x0+10,y1-y0+10);
+   const gl=g.createLinearGradient(0,y0,0,y1);gl.addColorStop(0,'#8fb3cf');gl.addColorStop(.55,'#4e6c84');gl.addColorStop(1,'#33475a');
+   g.fillStyle=mode==='a'?gl:col(0,'rgb(25,25,25)','#333');g.fillRect(x0,y0,x1-x0,y1-y0);
+   g.fillStyle=col('#e8e2d4','rgb(120,120,120)','#888');for(const fx of[0,1/3,2/3,1])g.fillRect(x0+(x1-x0)*fx-2,y0,4,y1-y0);for(const fy of[0,.28,1])g.fillRect(x0,y0+(y1-y0)*fy-2,x1-x0,4)}};
+ const A=gcv(N,g=>draw(g,'a')),Rg=gcv(N,g=>draw(g,'r')),Hc=gcv(N,g=>draw(g,'h'));
+ PBRT[key]={map:cvTex(A),rough:cvTex(Rg),nrm:nrmTex(Hc,2),r:1,m:0}}
+// porte de classe : hublot vitré, poignée, plaque de propreté (blanc = teinté par la couleur de la porte)
+const DOORT=cvTex(gcv(256,(g)=>{g.fillStyle='#fff';g.fillRect(0,0,256,256);g.strokeStyle='rgba(0,0,0,.18)';g.lineWidth=3;g.strokeRect(18,14,220,228);
+ g.fillStyle='#2f3d48';g.fillRect(84,30,88,70);g.fillStyle='rgba(170,200,225,.55)';g.fillRect(90,36,30,58);g.strokeStyle='#d9d9d9';g.lineWidth=5;g.strokeRect(84,30,88,70);
+ g.fillStyle='#bfc3c7';g.fillRect(196,128,34,9);g.fillRect(200,122,10,22);g.fillStyle='rgba(0,0,0,.1)';g.fillRect(18,200,220,38)}));
 // force du reflet des néons par sol / surface (0 = mat)
 const REFLK={f0:.32,f1:.45,f2:.5,f3:.42,f4:.42,fR:.2,fS:.4,fA:.25,fB:.22,fh:.35,fG:.2,lock:.28,fsU:.25,fsN:.25};
 function buildLM(){const g=LMC.getContext('2d'),k=8;g.fillStyle='rgb(128,128,128)';g.fillRect(0,0,LMC.width,LMC.height);
@@ -347,7 +372,7 @@ function buildLM(){const g=LMC.getContext('2d'),k=8;g.fillStyle='rgb(128,128,128
 // éclairage d'environnement : petite pièce virtuelle (murs crème, sol gris, bandes de néons, fenêtres de jour) convertie
 // une fois par PMREMGenerator. Sert aux reflets du sol, des vitres et du métal du décor.
 let ENV=null;
-function buildEnv(){const sc=new THREE.Scene(),B=(w,h,d,c,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:c,side:THREE.BackSide}));m.position.set(x,y,z);sc.add(m);return m};
+function buildEnv(){for(const k in PBRT)for(const t of[PBRT[k].map,PBRT[k].rough,PBRT[k].nrm])if(t)t.anisotropy=ANISO;WALLN.anisotropy=WALLRT.anisotropy=DOORT.anisotropy=ANISO;const sc=new THREE.Scene(),B=(w,h,d,c,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:c,side:THREE.BackSide}));m.position.set(x,y,z);sc.add(m);return m};
  B(24,4,40,new THREE.Color(.62,.6,.55),0,0,0);B(24,.05,40,new THREE.Color(.36,.35,.33),0,-1.97,0).material.side=THREE.FrontSide;
  for(let z=-18;z<=18;z+=3){const l=B(1.2,.05,.6,new THREE.Color(4.2,4,3.6),-3,1.95,z);l.material.side=THREE.FrontSide;const l2=B(1.2,.05,.6,new THREE.Color(4.2,4,3.6),3,1.95,z);l2.material.side=THREE.FrontSide}
  for(let z=-16;z<=16;z+=6){const w=B(.05,1.6,3,new THREE.Color(1.3,1.6,2.1),11.9,.4,z);w.material.side=THREE.FrontSide}
@@ -422,7 +447,7 @@ function faceKey(lv,ch,n){
  if('hUN'.includes(n))return'or';
  if('cgb'.includes(n))return ch==='O'?'facw':'fac';
  return'c'+lv+'p'}
-const FLK={r:'fR',o:'fR',s:'fS',v:'fS',A:'fA',k:'fA',B:'fB',h:'fh',w:'fc',y:'fG',c:'fc',g:'fc',b:'fc',U:'fsU',N:'fsN'};
+const FLK={r:'fR',o:'fR',s:'fS',v:'fS',A:'fA',k:'fA',B:'fB',h:'fh',w:'fc',y:'fG',c:'fK',g:'fc',b:'fc',U:'fsU',N:'fsN'};
 const FLOORK=(ch,lv)=>'.DG'.includes(ch)?LVC[lv].floor:FLK[ch]||'fR';
 function label(txt,w=1.2,h=.34){const c=document.createElement('canvas');c.width=256;c.height=72;const g=c.getContext('2d');g.fillStyle='#1b2a33';g.fillRect(0,0,256,72);g.strokeStyle='#e8e8e0';g.lineWidth=4;g.strokeRect(3,3,250,66);g.fillStyle='#fff';g.font='bold '+(txt.length>12?24:txt.length>5?32:46)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,128,38);
  return new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)}))}
@@ -538,7 +563,7 @@ function addLevel(lv){const mk=mkGrid(lv),{g,rooms}=mk,grp=new THREE.Group();grp
  // salles : mobilier, portes, plaques
  for(const r of rooms){furnish(L,r,FB);const N=r.s==='N',col=r.k==='h'?new THREE.Color('#4a76a8'):dcol,ck='k#'+col.getHexString();
   r.doors.forEach((dx,di)=>{const cx=(dx+.5)*S,cz=(r.dz+.5)*S;FB.box(ck,cx,2.95,cz,S,1.3,S);
-   const leaf=new THREE.Mesh(DOORG,new THREE.MeshLambertMaterial({color:col}));const ez=N?r.dz*S-.58:(r.dz+1)*S+.58;
+   const leaf=new THREE.Mesh(DOORG,new THREE.MeshLambertMaterial({color:col,map:DOORT}));const ez=N?r.dz*S-.58:(r.dz+1)*S+.58;
    leaf.position.set(cx-.62,1.12,ez);leaf.rotation.y=Math.PI/2;grp.add(leaf);
    if(r.name&&di===0){const lb=label(r.name,r.name.length>5?1.6:1.0);lb.position.set(cx,2.95,N?cz+S/2+.02:cz-S/2-.02);if(!N)lb.rotation.y=Math.PI;grp.add(lb)}});
   if(r.k==='y'){for(const e of[0,1]){const lb=label(r.name,2.2,.6);lb.position.set(e?(r.x1+1)*S-.02:r.x0*S+.02,WH+.55,6*S);lb.rotation.y=e?-Math.PI/2:Math.PI/2;grp.add(lb)}}}
@@ -561,7 +586,7 @@ const DOORG=new THREE.BoxGeometry(1.1,2.25,.06),VENDG=new THREE.PlaneGeometry(1,
 buildEnv();
 tiles('f0','#d3d4d1','#9d9e9a',4,11);tiles('f1','#8b837a','#5f5850',8,12);tiles('f3','#9aa3ab','#6f777e',4,13);tiles('f4','#a8927a','#7d6a55',4,14);
 tiles('fS','#dfe6ea','#a9b2b8',8,15);tiles('fA','#b4ae9f','#8a8476',2,16);tiles('fB','#4a5160','#30353f',2,17);tiles('fh','#bfc0bb','#8e8f8a',2,18);
-lino('fR','#a39d90',21);parquet('fG');beton('fc','#8d8f91',31);
+lino('fR','#a39d90',21);parquet('fG');beton('fc','#8d8f91',31);tiles('fK','#a39c8d','#6f6a5e',2,41);bois('k#d9b77a','#d9b77a',61);bois('k#c9a36a','#c9a36a',62);facade('fac',true);facade('facw',true);
 for(let l=0;l<NL;l++)addLevel(l);
 buildLM();
 {const B=new Batch(),x1=30*S,z1=12*S,top=(NL-1)*LH+GH+.3,y0=WH*2.2-.2,u=z1/S,v=Math.round((top-y0)/S);
@@ -1575,7 +1600,7 @@ function resize(){const w=innerWidth,h=innerHeight,pr=Math.min(devicePixelRatio,
  if(PP.ok){const bw=Math.max(4,Math.round(w*pr)),bh=Math.max(4,Math.round(h*pr));PP.w=bw;PP.h=bh;PP.w2=bw>>1;PP.h2=bh>>1;PP.w4=bw>>2;PP.h4=bh>>2;
   PP.main.setSize(bw,bh);PP.a.forEach(t=>t.setSize(PP.w2,PP.h2));PP.b.forEach(t=>t.setSize(PP.w4,PP.h4));PP.comp.uniforms.res.value.set(bw,bh)}}
 // qualité basse : matériaux PBR du décor allégés (ni relief, ni carte de rugosité, ni environnement), recompilés une seule fois
-function decorQ(hi){sun.castShadow=hi;for(const k in MAT){const m=MAT[k];if(!m.isMeshStandardMaterial)continue;const o=m.userData.full||(m.userData.full={n:m.normalMap,r:m.roughnessMap,e:m.envMap});
+function decorQ(hi){sun.castShadow=hi;for(const k in MAT){const m=MAT[k];if(!m.isMeshStandardMaterial)continue;const t=m.map,an=hi?ANISO:1;if(t&&t.anisotropy!==an&&(t.anisotropy>1||hi)){t.anisotropy=an;t.needsUpdate=true}const o=m.userData.full||(m.userData.full={n:m.normalMap,r:m.roughnessMap,e:m.envMap});
  const nm=hi?o.n:null,rm=hi?o.r:null,em=hi?o.e:null;if(m.normalMap!==nm||m.roughnessMap!==rm||m.envMap!==em){m.normalMap=nm;m.roughnessMap=rm;m.envMap=em;m.needsUpdate=true}}}
 function setQ(hi,save){QUAL.hi=hi;PP.on=hi;REFLU.value=hi?1:0;decorQ(hi);dust.visible=hi;PP.scale=1;PP.bad=0;$('qbtn').textContent='Mode performance : '+(hi?'non':'oui');$('qbtn').setAttribute('aria-pressed',String(!hi));if(save){QUAL.user=true;try{localStorage.setItem('ls-q',hi?'hi':'lo')}catch(e){}}resize()}
 $('qbtn').addEventListener('click',()=>setQ(!QUAL.hi,true));

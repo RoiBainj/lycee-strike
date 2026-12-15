@@ -33,3 +33,9 @@ Le rendu global (sortie linéaire, pas de tone mapping du renderer, passe finale
   bias -0.0004 / normalBias 0.035. Portées par une géométrie simplifiée de la cour (calque 1, invisible à l'écran),
   carte calculée une fois en arrivant au niveau 0, seulement en qualité haute. Les ennemis gardent leur ombre douce au sol.
 - Coût mesuré dans la même série : cour 1.57 → 1.70 ms (+8 %), autres vues inchangées ; qualité basse inchangée.
+
+## Étape 3 : matières
+- Nouvelles textures procédurales : bois verni des bureaux et chaises, dalles de la cour, portes de classe (hublot, poignée, plaque),
+  façades Art déco de la cour (béton ocre, bandeau d'étage, grandes baies à meneaux, deux étages, d'après les ailes du lycée Jules Haag).
+- Filtrage anisotrope sur les textures du décor, seulement en qualité haute (rechargé au changement de qualité).
+- Qualité basse, même série, minimum de 4 mesures : départ 1.66 ms, maintenant 1.66 ms. Appels de dessin inchangés.
