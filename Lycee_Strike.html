@@ -1015,7 +1015,13 @@ const flashL=new THREE.PointLight('#ffcc66',0,8);flashL.position.set(.22,-.15,-1
 const softT=cvT(64,(g,n)=>{const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.35,'rgba(255,255,255,.55)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,n,n)});
 const starT=cvT(128,(g,n)=>{g.translate(64,64);const r=g.createRadialGradient(0,0,0,0,0,40);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.3,'rgba(255,205,130,.85)');r.addColorStop(1,'rgba(255,120,40,0)');g.fillStyle=r;g.beginPath();g.arc(0,0,40,0,7);g.fill();
  for(let i=0;i<7;i++){g.rotate(Math.PI*2/7+.2*Math.random());const l=g.createLinearGradient(0,0,0,-62);l.addColorStop(0,'rgba(255,235,190,1)');l.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=l;g.beginPath();g.moveTo(-5,0);g.lineTo(0,-60+Math.random()*14);g.lineTo(5,0);g.fill()}});
-const holeT=cvT(64,(g,n)=>{const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(8,8,8,.98)');r.addColorStop(.22,'rgba(25,22,20,.9)');r.addColorStop(.5,'rgba(70,62,55,.35)');r.addColorStop(1,'rgba(70,62,55,0)');g.fillStyle=r;g.fillRect(0,0,n,n)});
+const holeT=cvT(128,(g,n)=>{const c=64,R=Math.random;
+ // plâtre arraché (bord clair et irrégulier), cratère, trou noir, fissures
+ g.fillStyle='rgba(236,230,218,.7)';g.beginPath();for(let i=0;i<=22;i++){const a=i/22*6.283,r=30+R()*20;g.lineTo(c+Math.cos(a)*r,c+Math.sin(a)*r)}g.fill();
+ g.fillStyle='rgba(120,110,98,.35)';g.beginPath();for(let i=0;i<=16;i++){const a=i/16*6.283,r=19+R()*9;g.lineTo(c+Math.cos(a)*r,c+Math.sin(a)*r)}g.fill();
+ const r=g.createRadialGradient(c,c,0,c,c,22);r.addColorStop(0,'rgba(6,6,6,1)');r.addColorStop(.35,'rgba(22,19,17,.95)');r.addColorStop(.7,'rgba(60,54,48,.6)');r.addColorStop(1,'rgba(60,54,48,0)');g.fillStyle=r;g.fillRect(0,0,n,n);
+ g.strokeStyle='rgba(30,26,22,.55)';g.lineWidth=1.2;for(let i=0;i<5;i++){let a=R()*6.283,x=c+Math.cos(a)*14,y=c+Math.sin(a)*14;g.beginPath();g.moveTo(x,y);for(let k=0;k<4;k++){a+=R()-.5;x+=Math.cos(a)*(6+R()*6);y+=Math.sin(a)*(6+R()*6);g.lineTo(x,y)}g.stroke()}});
+
 const muzzle=new THREE.Mesh(new THREE.PlaneGeometry(.42,.42),new THREE.MeshBasicMaterial({map:starT,color:new THREE.Color(2.6,2,1.3),transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));muzzle.position.set(0,.02,-.62);gun.add(muzzle);
 
 // ---------- Projectiles d'encre et impacts ----------
@@ -1032,7 +1038,7 @@ const auraM=new THREE.ShaderMaterial({uniforms:{uT:TU,uOp:{value:1}},transparent
  vertexShader:`uniform float uT;varying float vF;void main(){vec3 p=position*(1.+.04*sin(uT*5.+position.y*6.));vec4 mv=modelViewMatrix*vec4(p,1.);
   vF=1.-abs(dot(normalize(normalMatrix*normal),normalize(-mv.xyz)));gl_Position=projectionMatrix*mv;}`,
  fragmentShader:`uniform float uT;uniform float uOp;varying float vF;void main(){float a=pow(clamp(vF,0.,1.),2.6)*(.55+.25*sin(uT*4.));gl_FragColor=vec4(vec3(1.6,.18,.1)*a*uOp,1.);}`});
-const decG=new THREE.PlaneGeometry(.17,.17),decM=new THREE.MeshBasicMaterial({map:holeT,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
+const decG=new THREE.PlaneGeometry(.24,.24),decM=new THREE.MeshBasicMaterial({map:holeT,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
 const shots=[],decals=[],parts=[],dying=[];
 const FX={box:new THREE.BoxGeometry(1,1,1),shellG:new THREE.CylinderGeometry(.014,.014,.05,6),shellM:new THREE.MeshPhongMaterial({color:'#d4a23a',specular:0xffe0a0,shininess:80}),
  sparkM:new THREE.MeshBasicMaterial({color:new THREE.Color(3,2.2,1)}),trG:new THREE.BoxGeometry(.016,.016,1),

@@ -49,3 +49,8 @@ Le rendu global (sortie linéaire, pas de tone mapping du renderer, passe finale
 ## Étape 4b : cour
 - Caisses de chantier (cases « b ») remplacées par des jardinières en béton surmontées d'une haie taillée (texture feuillage + relief).
   Même emprise (S×0,3) et même hauteur (1,1 m) : couvert et collisions identiques ; la géométrie d'ombre est inchangée.
+
+## Étape 4c : impacts
+- Impacts de balles sur le décor : plâtre arraché au bord irrégulier, cratère, trou noir, fissures (128 px, 24 cm au lieu de 17).
+  Impacts sur les personnages inchangés (autre code). Même nombre de décalques max (80), aucun coût par image en plus.
+- Poussière dans la lumière et voile lointain des couloirs : déjà en place depuis la passe premium et l'étape 1 (voile côté décor).
