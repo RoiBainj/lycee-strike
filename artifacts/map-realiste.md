@@ -45,3 +45,7 @@ Le rendu global (sortie linéaire, pas de tone mapping du renderer, passe finale
   dans les couloirs et les salles. Plaqués contre les murs (≤ 7 cm), aucune collision ajoutée.
 - Tout est dans un seul atlas 512×256 et un seul matériau : +1 appel de dessin par niveau (premier essai à 7 matériaux : +7 appels, abandonné).
 - Gros plans : un écart passager sur Bertrand et Mme David venait d'une particule de poussière passée devant eux ; à la nouvelle capture, ils sont à ~3,4 comme les autres.
+
+## Étape 4b : cour
+- Caisses de chantier (cases « b ») remplacées par des jardinières en béton surmontées d'une haie taillée (texture feuillage + relief).
+  Même emprise (S×0,3) et même hauteur (1,1 m) : couvert et collisions identiques ; la géométrie d'ombre est inchangée.

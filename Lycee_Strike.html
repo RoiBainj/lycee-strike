@@ -350,7 +350,9 @@ function facade(key,win){const r=srnd(win?51:52),b='#d6c3a0';
 // atlas 4×2 cases de 128 px : 0 radiateur, 1 horloge, 2-5 affiches, 6 plinthe → un seul matériau, un seul appel de dessin
 const DECO={rad:0,clk:1,post0:2,post1:3,post2:4,post3:5,pl:6},DECOC=[];
 function deco(key,r,draw){DECOC[DECO[key]]=draw}
-function decoTex(){
+function haieTex(){const r=srnd(71);const A=gcv(N,g=>{g.fillStyle='#3d6a33';g.fillRect(0,0,N,N);for(let i=0;i<2600;i++){const c=r();g.fillStyle=c<.4?'rgba(25,55,22,.55)':c<.8?'rgba(95,150,70,.45)':'rgba(160,200,110,.35)';g.beginPath();g.ellipse(r()*N,r()*N,1.5+r()*3,1+r()*2,r()*3,0,7);g.fill()}});
+ const Hc=gcv(N,g=>{g.drawImage(A,0,0)});PBRT.haie={map:cvTex(A),rough:null,nrm:nrmTex(Hc,3),r:.95,m:0}}
+function decoTex(){haieTex();
  deco('rad',.5,g=>{g.fillStyle='#e9e7df';g.fillRect(0,0,128,128);for(let x=4;x<128;x+=9){g.fillStyle='rgba(0,0,0,.22)';g.fillRect(x,6,2,116);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(x+2,6,1,116)}g.fillStyle='rgba(0,0,0,.25)';g.fillRect(0,0,128,5);g.fillRect(0,123,128,5)});
  deco('clk',.35,g=>{g.fillStyle='#2b2b2b';g.fillRect(0,0,128,128);g.fillStyle='#f4f2ea';g.beginPath();g.arc(64,64,56,0,7);g.fill();g.fillStyle='#222';for(let i=0;i<12;i++){const a=i*Math.PI/6;g.save();g.translate(64+Math.sin(a)*47,64-Math.cos(a)*47);g.rotate(a);g.fillRect(-2,-6,4,i%3?8:12);g.restore()}
   g.lineCap='round';g.strokeStyle='#111';g.lineWidth=5;g.beginPath();g.moveTo(64,64);g.lineTo(64+26,64-14);g.stroke();g.lineWidth=3;g.beginPath();g.moveTo(64,64);g.lineTo(64-8,64-42);g.stroke();g.strokeStyle='#c0392b';g.lineWidth=1.5;g.beginPath();g.moveTo(64,64);g.lineTo(64+20,64+38);g.stroke()});
@@ -589,7 +591,8 @@ function addLevel(lv){const mk=mkGrid(lv),{g,rooms}=mk,grp=new THREE.Group();grp
    if(dx===1)WB.q('gymw',[x1,WH,z0],[x1,WH,z1],[x1,GH,z1],[x1,GH,z0],[1,0,0],1,1,null,U);else if(dx===-1)WB.q('gymw',[x0,WH,z1],[x0,WH,z0],[x0,GH,z0],[x0,GH,z1],[-1,0,0],1,1,null,U);
    else if(dz===1)WB.q('gymw',[x1,WH,z1],[x0,WH,z1],[x0,GH,z1],[x1,GH,z1],[0,0,1],1,1,null,U);else WB.q('gymw',[x0,WH,z0],[x1,WH,z0],[x1,GH,z0],[x0,GH,z0],[0,0,-1],1,1,null,U)}
   if(ch==='g')for(let i=0;i<3;i++){const h=.45*(3-i);FB.box('fc',x0+S/2,h/2,z0+S*(i+.5)/3,S,h,S/3)}
-  if(ch==='b')FB.box('hz',x0+S/2,.55,z0+S/2,S*.92,1.1,.3)}
+  // jardinière béton + haie taillée : même emprise et même hauteur (1,1 m) que l'ancienne caisse
+  if(ch==='b'){FB.box('fc',x0+S/2,.25,z0+S/2,S*.92,.5,.3);FB.box('haie',x0+S/2,.8,z0+S/2,S*.9,.6,.28)}}
  // salles : mobilier, portes, plaques
  for(const r of rooms){furnish(L,r,FB);const N=r.s==='N',col=r.k==='h'?new THREE.Color('#4a76a8'):dcol,ck='k#'+col.getHexString();
   r.doors.forEach((dx,di)=>{const cx=(dx+.5)*S,cz=(r.dz+.5)*S;FB.box(ck,cx,2.95,cz,S,1.3,S);
