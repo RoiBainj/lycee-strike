@@ -26,3 +26,10 @@ Le rendu global (sortie linéaire, pas de tone mapping du renderer, passe finale
   qualité basse vue téléphone 1.44 → 1.51 ms (+5 %) ; qualité haute PC 1.57 → 1.71 ms (+8 %). Mémoire : 349 géométries, 124 textures.
 - Gros plans des persos : écart moyen ≈ 3/255 sur les profs (= grain animé de la passe finale), donc identiques.
 - Inclut aussi le travail d'une autre session (renommage Tiago, effets de la grenade craie).
+
+## Étape 2 : lumière
+- Occlusion ambiante précalculée dans la carte de lumière : pieds de murs, coins et dessous des meubles (liste des obstacles).
+- Soleil : même direction qu'avant (personnages inchangés), ombres douces PCFSoft 1024 cadrées sur la cour (±15 m),
+  bias -0.0004 / normalBias 0.035. Portées par une géométrie simplifiée de la cour (calque 1, invisible à l'écran),
+  carte calculée une fois en arrivant au niveau 0, seulement en qualité haute. Les ennemis gardent leur ombre douce au sol.
+- Coût mesuré dans la même série : cour 1.57 → 1.70 ms (+8 %), autres vues inchangées ; qualité basse inchangée.
