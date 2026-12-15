@@ -54,3 +54,13 @@ Le rendu global (sortie linéaire, pas de tone mapping du renderer, passe finale
 - Impacts de balles sur le décor : plâtre arraché au bord irrégulier, cratère, trou noir, fissures (128 px, 24 cm au lieu de 17).
   Impacts sur les personnages inchangés (autre code). Même nombre de décalques max (80), aucun coût par image en plus.
 - Poussière dans la lumière et voile lointain des couloirs : déjà en place depuis la passe premium et l'étape 1 (voile côté décor).
+
+## Étape 5 : post-traitement (vérifié, rien changé)
+- Retouche des couleurs réaliste : déjà côté décor (courbe ACES + voile, étape 1). La passe finale commune n'est pas touchée,
+  sinon les personnages changeraient. Halo des néons : passe de luminosité existante (seuil 1,4). Anticrénelage : MSAA en qualité haute.
+- Grain et aberration : seulement en qualité haute ; la qualité basse n'a pas de passe finale.
+
+## Étape 6 : téléphone
+- Qualité basse automatique sur tout appareil tactile (avant : seulement ≤ 6 cœurs ou ≤ 4 Go). Le choix manuel du joueur reste prioritaire.
+- Portrait : message « tourne ton téléphone ». Paysage 740×360 : partie en mode performance, HUD et commandes lisibles,
+  aucune erreur (capture apercu/map/apres_tel_paysage.jpg).

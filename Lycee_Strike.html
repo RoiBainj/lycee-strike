@@ -1574,7 +1574,7 @@ addEventListener('keydown',e=>{if(e.repeat)return;if(e.code==='KeyV')melee();if(
  if(e.code==='Digit1'||e.code==='Numpad1')swapTo(0);if(e.code==='Digit2'||e.code==='Numpad2')swapTo(1)});
 let wheelT=0;addEventListener('wheel',e=>{if(!st.on||!(locked||fallback)||performance.now()-wheelT<250)return;wheelT=performance.now();swapNext()},{passive:true});
 // ---------- Boucle ----------
-const QUAL={hi:true,user:false};try{const q=localStorage.getItem('ls-q');if(q){QUAL.hi=q!=='lo';QUAL.user=true}else{const hc=navigator.hardwareConcurrency||8,dm=navigator.deviceMemory||8,touch=matchMedia('(pointer:coarse)').matches;QUAL.hi=!(hc<=2||dm<=2||(touch&&(hc<=6||dm<=4)))}}catch(e){}
+const QUAL={hi:true,user:false};try{const q=localStorage.getItem('ls-q');if(q){QUAL.hi=q!=='lo';QUAL.user=true}else{const hc=navigator.hardwareConcurrency||8,dm=navigator.deviceMemory||8,touch=matchMedia('(pointer:coarse)').matches;QUAL.hi=!(hc<=2||dm<=2||touch)}}catch(e){}
 const crossEl=$('cross'),TINT=[new THREE.Vector3(1.04,1.0,.94),new THREE.Vector3(.96,1.0,1.04),new THREE.Vector3(.99,1.04,.96),new THREE.Vector3(.97,1.0,1.03),new THREE.Vector3(1.04,.99,.95)];
 // ciel : dégradé + nuages procéduraux
 const sky=new THREE.Mesh(new THREE.SphereGeometry(160,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{t:{value:0}},
