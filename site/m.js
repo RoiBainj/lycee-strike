@@ -44,6 +44,9 @@ body.touch #keys{display:none}
 body.touch #vhint{display:none!important}
 @media (max-height:520px){body.touch h1{font-size:34px}body.touch #sub{font-size:14px;margin-bottom:10px}body.touch #heroes canvas{width:56px;height:56px}body.touch #heroes button{padding:6px}}`;
 document.head.appendChild(css);
+const css2=document.createElement('style');document.head.appendChild(css2);
+const css3=document.createElement('style');css3.textContent='#tc.lefty{transform:scaleX(-1)}#tc.lefty .b,#tc.lefty #jhint{transform:scaleX(-1)}#tc.lefty #tshop .b{transform:scaleX(-1)}';document.head.appendChild(css3);
+const SV=()=>(X.set?X.set():{})||{};let curSz=null;
 const kh=document.getElementById('keys');
 if(kh){const p=document.createElement('p');p.id='thelp';p.style.cssText='font-size:14px;color:#cfe0d7;margin:0 0 16px';p.textContent='Sur téléphone : pouce gauche pour avancer (pousse à fond pour courir), glisse à droite pour viser, gros bouton rouge pour tirer, bouton bleu pour frapper, bouton « Craie » pour lancer une grenade, bouton vert « Pouvoir » pour le pouvoir de ton perso. Joue à l’horizontale.';kh.after(p)}
 const nt=document.getElementById('note');if(nt)nt.textContent='Escaliers : marche sur les marches jaunes pour monter, bleues pour descendre. Distributeur : approche-toi et touche « Acheter ».';
@@ -54,7 +57,7 @@ const rot=document.createElement('div');rot.id='rot';rot.textContent='Tourne ton
 const $=id=>document.getElementById(id),jb=$('jb'),jk=$('jk'),jh=$('jhint');
 let move=null,look=new Map(),fireId=null,zoomOn=false,hintGone=false;
 const SENS=()=>0.0055*(X.sens?X.sens():1)*(G.zoomed()?0.45:1);
-function setMove(dx,dy){const R=50,d=Math.hypot(dx,dy),k=d>R?R/d:1;jk.style.transform=`translate(${dx*k}px,${dy*k}px)`;
+function setMove(dx,dy){const R=50,d=Math.hypot(dx,dy),k=d>R?R/d:1;jk.style.transform=`translate(${(SV().lefty?-dx:dx)*k}px,${dy*k}px)`;
  const dz=12;keys.KeyW=dy<-dz&&Math.abs(dy)>Math.abs(dx)*.45;keys.KeyS=dy>dz&&Math.abs(dy)>Math.abs(dx)*.45;keys.KeyA=dx<-dz&&Math.abs(dx)>Math.abs(dy)*.45;keys.KeyD=dx>dz&&Math.abs(dx)>Math.abs(dy)*.45;keys.ShiftLeft=keys.KeyW&&d>R*1.15}
 function stopMove(){move=null;jb.style.display='none';keys.KeyW=keys.KeyS=keys.KeyA=keys.KeyD=keys.ShiftLeft=false}
 function stopAll(){stopMove();look.clear();if(fireId!==null){fireId=null;G.setMouse(false);$('tfire').classList.remove('on')}keys.Space=false;$('tjump').classList.remove('on')}
@@ -63,6 +66,7 @@ tc.addEventListener('touchstart',e=>{e.preventDefault();if(!st.on)return;
  for(const t of e.changedTouches){
   // panneau d'achats de la Sonnerie (sous la couche tactile)
   const sb=(document.elementsFromPoint?document.elementsFromPoint(t.clientX,t.clientY):[]).find(x=>x.classList&&x.classList.contains('buyb'));if(sb){if(X.sonBuy)X.sonBuy(+sb.dataset.i);continue}
+  {const tu=document.getElementById('tuto');if(tu&&tu.classList.contains('on')){const r=tu.getBoundingClientRect();if(t.clientX>=r.left&&t.clientX<=r.right&&t.clientY>=r.top&&t.clientY<=r.bottom){if(X.tutoSkip)X.tutoSkip();continue}}}
   const b=btn(document.elementFromPoint(t.clientX,t.clientY));
   if(b&&b.id==='tact'){if(X.sonAct)X.sonAct(true);b.classList.add('on');b.dataset.t=t.identifier;continue}
   if(b&&b.id==='tfire'){fireId=t.identifier;G.setMouse(true);b.classList.add('on');look.set(t.identifier,{x:t.clientX,y:t.clientY});continue}
@@ -78,12 +82,12 @@ tc.addEventListener('touchstart',e=>{e.preventDefault();if(!st.on)return;
   if(b&&b.id==='tpow'){if(X.power)X.power();continue}
   if(b&&b.id==='tswap'){if(X.swapNext)X.swapNext();continue}
   if(b&&b.id==='tpause'){stopAll();G.pause();continue}
-  if(!move&&t.clientX<innerWidth*.42){move={id:t.identifier,x:t.clientX,y:t.clientY};jb.style.left=t.clientX+'px';jb.style.top=t.clientY+'px';jb.style.display='block';jk.style.transform='';if(!hintGone){hintGone=true;jh.style.display='none'}continue}
+  const lf=!!SV().lefty;if(!move&&(lf?t.clientX>innerWidth*.58:t.clientX<innerWidth*.42)){move={id:t.identifier,x:t.clientX,y:t.clientY};jb.style.left=(lf?innerWidth-t.clientX:t.clientX)+'px';jb.style.top=t.clientY+'px';jb.style.display='block';jk.style.transform='';if(!hintGone){hintGone=true;jh.style.display='none'}continue}
   look.set(t.identifier,{x:t.clientX,y:t.clientY})}},{passive:false});
 tc.addEventListener('touchmove',e=>{e.preventDefault();if(!st.on)return;
  for(const t of e.changedTouches){if(move&&t.identifier===move.id){setMove(t.clientX-move.x,t.clientY-move.y);continue}
   const l=look.get(t.identifier);if(!l)continue;const dx=t.clientX-l.x,dy=t.clientY-l.y;l.x=t.clientX;l.y=t.clientY;const s=SENS();
-  st.yaw-=dx*s;st.pitch=Math.max(-1.5,Math.min(1.5,st.pitch-dy*s));st.mdx=(st.mdx||0)+dx*.4;st.mdy=(st.mdy||0)+dy*.4}},{passive:false});
+  st.yaw-=dx*s;st.pitch=Math.max(-1.5,Math.min(1.5,st.pitch-dy*s*(SV().inv?-1:1)));st.mdx=(st.mdx||0)+dx*.4;st.mdy=(st.mdy||0)+dy*.4}},{passive:false});
 function end(e){e.preventDefault();for(const t of e.changedTouches){if(move&&t.identifier===move.id)stopMove();look.delete(t.identifier);
  if(t.identifier===fireId){fireId=null;G.setMouse(false);$('tfire').classList.remove('on')}
  const j=$('tjump');if(j.dataset.t==String(t.identifier)){keys.Space=false;j.classList.remove('on');j.dataset.t=''}
@@ -94,7 +98,7 @@ document.getElementById('play').addEventListener('click',()=>{const d=document.d
  if(p&&p.then)p.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&st.on&&!st.dead){stopAll();G.pause()}});
 let wasOn=null,buyOn=null;
-(function sync(){const on=!!st.on;if(on!==wasOn){wasOn=on;tc.style.display=on?'block':'none';if(!on){stopAll();keys.KeyC=false;$('tcro').classList.remove('on')}if(on){zoomOn=false;G.setZoom(false)}}
+(function sync(){const on=!!st.on;{const sv=SV(),z=Math.max(.7,Math.min(1.4,+sv.tsz||1));if(z!==curSz){curSz=z;css2.textContent='#tc>.b{zoom:'+z+'}#tc #tshop{zoom:'+z+'}'}tc.classList.toggle('lefty',!!sv.lefty);document.body.classList.toggle('lefty',!!sv.lefty)}if(on!==wasOn){wasOn=on;tc.style.display=on?'block':'none';if(!on){stopAll();keys.KeyC=false;$('tcro').classList.remove('on')}if(on){zoomOn=false;G.setZoom(false)}}
  $('tzoom').style.display=G.wpn.zoom?'grid':'none';rot.style.display=on&&innerHeight>innerWidth*1.1?'grid':'none';
  const nb=!!(on&&X.nearVend&&X.nearVend());if(nb!==buyOn){buyOn=nb;$('tshop').style.display=nb?'flex':'none'}
  if(nb&&X.price){$('tbuy').textContent='Chargeur · '+X.price();if(X.nprice)$('tbnade').textContent='Craie · '+X.nprice();if(X.gprice)$('tbgun').textContent=X.nextGun()+' · '+X.gprice()}

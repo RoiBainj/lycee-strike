@@ -15,6 +15,27 @@ En ligne : https://lycee-strike.vercel.app
 | **Chrono de l'horloger** (solo) | 20 copies en carton cachées de la cour au 2e étage, toujours aux mêmes endroits. Détruis-les le plus vite possible. Record sauvegardé. |
 | **Mêlée générale** (en ligne) | Chacun pour soi. Premier à 25 éliminations, sinon le meilleur au bout de 6 minutes. 2 s de protection à la réapparition. |
 | **Sonnerie** (en ligne) | Deux équipes. Les attaquants posent le réveil de l'ancienne École d'horlogerie sur le site A (salle F12, 1er étage) ou B (labo F25, 2e étage), les défenseurs le désamorcent. 12 s d'achats, 1 min 45 de jeu, 40 s après la pose. Une vie par manche, argent entre les manches, mi-temps après 4 manches, première équipe à 5 manches. |
+| **Roi du préau** (solo) | Une zone dorée dans la cour : 10 points par seconde tant qu'aucune copie n'y entre. La zone bouge toutes les 40 s, les copies arrivent de plus en plus nombreuses. Record sauvegardé. |
+| **Roulette** (solo) | La Survie, mais l'arme change au hasard toutes les 20 s. Une seule vie. Record sauvegardé. |
+| **Infection** (en ligne) | Un joueur commence infecté. Les infectés ne tirent pas mais contaminent au corps à corps (V), sont plus rapides et ont 150 PV. Chaque humain éliminé devient infecté. Les humains gagnent s'il en reste un au bout de 3 min. |
+
+**Tutoriel** : lancé au premier « Jouer » (et bouton « Tutoriel » dans le menu), 9 étapes, Entrée pour passer.
+
+**Événements** (modes solo, à partir du round 2) : coupure de courant (vue réduite à une lampe), alarme incendie
+(tu cours plus vite, les copies moins vite), sonnerie de la récré (horde de 5 copies).
+
+**Progression** : XP à chaque élimination et en fin de partie, niveaux et titres, réticules et couleurs d'arme à
+débloquer (menu « Casier »), 3 défis du jour (+150 XP chacun). Écran de fin avec précision, tirs à la tête et XP.
+
+**Classement en ligne** (Survie, Chrono, Roi du préau, Roulette) : table `ls_scores` du projet Supabase
+« lycee-strike », lecture et ajout seulement (pas de modification ni de suppression depuis le jeu). Un score n'est
+envoyé que si c'est un nouveau record personnel.
+
+**Réglages** : graphismes Haut / Moyen / Bas, volume, axe vertical inversé, annonces vocales, taille des boutons
+tactiles et mode gaucher. Mini-carte en haut à droite (sites de la Sonnerie, zone du Roi, objets, ennemis qui te voient).
+
+En Sonnerie, un joueur en pause ou dont l'onglet est caché plus de 10 s est éliminé pour la manche (la manche ne
+reste plus bloquée).
 
 Sonnerie : F maintenu pour poser (3 s) ou désamorcer (5 s), touches 1 à 0 pendant les achats
 (blouse renforcée = 50 de bouclier, craie, arme d'un autre prof). Sur téléphone, bouton jaune « Poser / Désamorcer »
