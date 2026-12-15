@@ -17,3 +17,12 @@ Captures : apercu/map/avant_* (vues) et avant_perso_* + avant_masque_* (gros pla
 ## Principe pour garder les personnages identiques
 Le rendu global (sortie linéaire, pas de tone mapping du renderer, passe finale) ne change pas. Le réalisme
 (PBR, environnement, courbe filmique, brume) est appliqué dans les matériaux du DÉCOR uniquement.
+
+## Étape 1 : bases PBR (commit suivant)
+- Décor en MeshStandardMaterial, textures procédurales (carrelage, lino, parquet, béton, peinture) avec rugosité et relief,
+  environnement PMREM (pièce virtuelle avec néons et fenêtres), courbe ACES + brume appliquées au décor seulement.
+- Qualité basse : décor sans relief, ni rugosité, ni environnement (décorQ) pour ne pas ralentir.
+- Comparaison directe (moyenne des 5 vues, mêmes conditions, 4 répétitions) :
+  qualité basse vue téléphone 1.44 → 1.51 ms (+5 %) ; qualité haute PC 1.57 → 1.71 ms (+8 %). Mémoire : 349 géométries, 124 textures.
+- Gros plans des persos : écart moyen ≈ 3/255 sur les profs (= grain animé de la passe finale), donc identiques.
+- Inclut aussi le travail d'une autre session (renommage Tiago, effets de la grenade craie).

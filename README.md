@@ -2,7 +2,7 @@
 
 Jeu de tir 3D à la première personne (three.js) dans le bâtiment F d'un lycée, en français.
 Solo contre les copies d'examen et les pions, ou multijoueur en ligne (PC, Android, iPhone).
-9 persos jouables : JP Mana, M. Mazouz, Mme Mittaine, Le Shérif, Nyls, M. Viennot, Thiago, M. Bertrand, Mme David.
+9 persos jouables : JP Mana, M. Mazouz, Mme Mittaine, Le Shérif, Nyls, M. Viennot, Tiago, M. Bertrand, Mme David.
 Chaque perso a un pouvoir (touche X, bouton vert « Pouvoir » sur téléphone) avec un temps de recharge.
 
 En ligne : https://lycee-strike.vercel.app
