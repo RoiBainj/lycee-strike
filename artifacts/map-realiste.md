@@ -64,3 +64,46 @@ Le rendu global (sortie linéaire, pas de tone mapping du renderer, passe finale
 - Qualité basse automatique sur tout appareil tactile (avant : seulement ≤ 6 cœurs ou ≤ 4 Go). Le choix manuel du joueur reste prioritaire.
 - Portrait : message « tourne ton téléphone ». Paysage 740×360 : partie en mode performance, HUD et commandes lisibles,
   aucune erreur (capture apercu/map/apres_tel_paysage.jpg).
+
+## Bilan final
+
+### Performances (ms par image, mesure « bench » : 8 rendus + glFinish ; appels de dessin ; triangles)
+| | couloir | salle | escalier | gymnase | cour |
+|---|---|---|---|---|---|
+| PC haut, avant | 1.66 / 238 / 117 032 | 1.64 / 237 | 1.43 / 196 | 1.54 / 199 | 1.39 / 186 |
+| PC haut, après | 1.75 / 239 / 118 016 | 1.69 / 238 | 1.57 / 197 | 1.59 / 199 | 1.49 / 188 |
+| PC bas, avant | 1.70 | 1.58 | 1.38 | 1.41 | 1.28 |
+| PC bas, après | 1.60 | 1.46 | 1.36 | 1.40 | 1.31 |
+| Tél. haut, avant | 1.52 | 1.62 | 1.31 | 1.37 | 1.25 |
+| Tél. haut, après | 1.77 | 1.73 | 1.52 | 1.52 | 1.54 |
+| Tél. bas, avant | 1.57 | 1.53 | 1.36 | 1.37 | 1.31 |
+| Tél. bas, après | 1.81 | 1.83 | 1.60 | 1.62 | 1.54 |
+
+Attention : d'une série à l'autre la machine varie de ±15 %. Les comparaisons fiables sont celles faites dans la même série
+(base puis nouvelle version coup sur coup, minimum de 4 mesures) : qualité basse 1.66 → 1.66 ms ; ombres de la cour +8 % (cour seulement).
+Toutes les vues restent sous 2 ms par image, soit très loin du budget de 16,7 ms pour 60 images/s.
+Mémoire : géométries 430 → 352, textures 121 → 140, programmes de shader 44 → 70 (variantes haute/basse du décor), tas JS 23 → 30 Mo.
+
+### Checklist
+- Partie solo jusqu'au boss avec JP Mana, M. Mazouz, Mme Mittaine, le Shérif : OK pour les 4 (robot de test : PV infinis, visée auto ;
+  manche 4, boss vaincu, 0 erreur).
+- Zoom de Mazouz : non testable en automatique (il exige le verrouillage du pointeur) ; code du zoom inchangé (vérifié dans le diff).
+- Escaliers / changement de niveau : les 4 niveaux s'affichent sans erreur ; collisions et grille inchangées. Montée d'escalier non jouée au robot.
+- Distributeur et craies : code inchangé par moi ; l'autre session a retouché l'effet visuel de la craie (texte « SONNÉ ! », effets).
+- Multijoueur en ligne dans deux onglets : NON testé (le navigateur intégré n'a pas accès à internet / Supabase). Code multijoueur inchangé.
+- Téléphone portrait (message « tourne ») et paysage (partie en mode performance) : OK.
+- Pause, changement de qualité en pause, reprise : OK, la manche est conservée.
+- Gros plans des personnages : identiques (écart ~3/255 = grain animé ; boss 13,6 dû à son aura, déjà là au départ). apercu/map/persos_avant_apres.jpg
+- build.sh passe ; site/index.html charge le jeu reconstruit ; « applyHero();hud();showLevels(); » présent une fois.
+
+### Compromis
+- Pas de physicallyCorrectLights ni de tone mapping global : ils changent l'aspect des personnages (Phong). Le réalisme vient des matériaux du décor
+  et d'une courbe ACES appliquée au décor seulement.
+- Pas de SSAO en temps réel : occlusion précalculée dans la carte de lumière (coût nul).
+- Pas de photos de textures (tout est procédural) : aucun fichier à ajouter ni licence à gérer.
+- Le rendu est plus doux et moins saturé qu'avant ; les ennemis restent bien lisibles, mais on peut remonter un peu le contraste du décor si besoin.
+
+### Pistes
+- Façades : corniche et motif Art déco (sablier, éclairs, compas) sur la traverse du fond, cage d'escalier vitrée.
+- Bancs et arbres hors des zones jouables de la cour ; ciel plus détaillé.
+- Escalier : marches texturées et nez de marche.
