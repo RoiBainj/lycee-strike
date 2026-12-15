@@ -7,6 +7,22 @@ Chaque perso a un pouvoir (touche X, bouton vert « Pouvoir » sur téléphone) 
 
 En ligne : https://lycee-strike.vercel.app
 
+## Modes de jeu
+
+| Mode | En bref |
+|---|---|
+| **Survie** (solo) | Vagues de copies de plus en plus coriaces, vague rapide tous les 3 rounds, le Grand Contrôle tous les 4 (deux à partir du round 12). Les ennemis lâchent du café (+35 PV), des craies ou des munitions. Record sauvegardé. |
+| **Chrono de l'horloger** (solo) | 20 copies en carton cachées de la cour au 2e étage, toujours aux mêmes endroits. Détruis-les le plus vite possible. Record sauvegardé. |
+| **Mêlée générale** (en ligne) | Chacun pour soi. Premier à 25 éliminations, sinon le meilleur au bout de 6 minutes. 2 s de protection à la réapparition. |
+| **Sonnerie** (en ligne) | Deux équipes. Les attaquants posent le réveil de l'ancienne École d'horlogerie sur le site A (salle F12, 1er étage) ou B (labo F25, 2e étage), les défenseurs le désamorcent. 12 s d'achats, 1 min 45 de jeu, 40 s après la pose. Une vie par manche, argent entre les manches, mi-temps après 4 manches, première équipe à 5 manches. |
+
+Sonnerie : F maintenu pour poser (3 s) ou désamorcer (5 s), touches 1 à 0 pendant les achats
+(blouse renforcée = 50 de bouclier, craie, arme d'un autre prof). Sur téléphone, bouton jaune « Poser / Désamorcer »
+et achats au doigt. Mort, on regarde un coéquipier (clic pour changer).
+
+Multijoueur sans serveur de jeu : pour les modes à manches, le joueur au plus petit identifiant sert d'arbitre et
+diffuse l'état du match ; s'il quitte, un autre reprend la partie en cours.
+
 ## Contenu
 
 | Fichier | Rôle |
