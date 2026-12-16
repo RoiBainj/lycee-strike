@@ -1,0 +1,6 @@
+{"name":"balloon","description":"Lance-ballons : 'fwip' caoutchouteux qui monte + souffle.",
+ "layers":[
+  {"wave":"triangle","freq":[[0,260],[0.1,620]],"env":{"attack":0.003,"hold":0.03,"release":0.09,"curve":2},"vibrato":{"rate":18,"depth":[[0,0.8],[0.12,0]]},"lead":true},
+  {"wave":"noise","env":{"attack":0.004,"hold":0.02,"release":0.07,"curve":2},"filters":[{"type":"bandpass","cutoff":[[0,900],[0.1,2400]],"q":1.5}],"gain_db":-6}],
+ "master":{"lufs":-17,"peak_db":-1,"highpass":120},"vary":{"pitch":1,"gain_db":1},"render":{"variants":2},
+ "expect":{"pitch":"rising","duration":[0.1,0.22]}}

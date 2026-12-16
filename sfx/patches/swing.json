@@ -1,0 +1,5 @@
+{"name":"swing","description":"Coup au corps a corps qui fend l'air : recette whoosh_swing (approuvee 10/10), bande un peu plus basse pour un bras.",
+ "layers":[{"wave":"noise","env":{"attack":0.1,"hold":0.01,"release":0.17,"curve":2},
+  "filters":[{"type":"bandpass","cutoff":[[0,260],[0.11,1700],[0.28,420]],"q":2}]}],
+ "master":{"lufs":-17,"peak_db":-1,"highpass":120},"vary":{"pitch":1.5,"gain_db":1.5},"render":{"variants":3},
+ "expect":{"hits":[1,1],"duration":[0.22,0.34],"attack_ms":[30,140]}}

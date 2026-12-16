@@ -1,0 +1,6 @@
+{"name":"tick","description":"Baton de craie qui rebondit au sol : petit objet ceramique, sec.",
+ "layers":[
+  {"modes":"ceramic","freq":1600,"strike":{"hardness":0.8,"position":0.3},"damping":2.5},
+  {"wave":"noise","env":{"attack":0.0005,"release":0.008},"filters":[{"type":"highpass","cutoff":3000}],"gain_db":-8}],
+ "master":{"lufs":-22,"peak_db":-1,"highpass":300},"vary":{"pitch":1.5,"gain_db":2},"render":{"variants":3},
+ "expect":{"duration":[0.02,0.25]}}

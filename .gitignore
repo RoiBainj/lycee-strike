@@ -1,2 +1,4 @@
 _*.html
 apercu/map/*.png
+sfx/review/
+apercu/modes/fx_*.png

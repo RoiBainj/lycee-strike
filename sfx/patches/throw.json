@@ -1,0 +1,5 @@
+{"name":"throw","description":"Lancer de craie : whoosh court et plus aigu qu'un coup de poing.",
+ "layers":[{"wave":"noise","env":{"attack":0.06,"hold":0.01,"release":0.12,"curve":2},
+  "filters":[{"type":"bandpass","cutoff":[[0,500],[0.07,1800],[0.19,700]],"q":2}]}],
+ "master":{"lufs":-19,"peak_db":-1,"highpass":200},"vary":{"pitch":1.5,"gain_db":1},"render":{"variants":2},
+ "expect":{"hits":[1,1],"duration":[0.14,0.24]}}

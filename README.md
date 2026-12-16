@@ -55,6 +55,14 @@ diffuse l'état du match ; s'il quitte, un autre reprend la partie en cours.
 | `tools/build.sh` | Regénère `site/g/` après une modification de `Lycee_Strike.html`. |
 | `apercu/` | Captures d'écran. |
 
+## Sons et effets visuels
+
+- **Vrais tirs enregistrés** (Free Firearm Sound Library, CC0) : un son par famille d'arme (fusil d'assaut, pistolet-mitrailleur, pistolet, revolver, fusil de précision), plusieurs variantes jouées au hasard.
+- **Bruitages Kenney (CC0)** : pas (joueur et ennemis, placés à gauche ou à droite), réception de saut, rechargement en deux temps, changement d'arme, pièces, coups reçus, coups de poing, explosions, sons d'interface.
+- **Synthèse maison** (`sfx/patches`) pour le coup dans le vide, le lancer de craie, le canon à burgers, le lance-ballons et la craie qui rebondit.
+- **Effets visuels Kenney Particle Pack (CC0)** : fumée, éclair de tir, éclat de poussière sur les murs, étoile sur les tirs dans la tête, éclat sur les kills, flash et fumée noire des explosions, arc du coup au corps à corps.
+- Les sons sont dans `site/s/` (`python tools/sfx_build.py <packs> site/s`) ; si un fichier ne charge pas, le jeu garde ses anciens sons de synthèse. Sources : `sfx/CREDITS.md`.
+
 ## Modifier et republier
 
 1. Modifier `Lycee_Strike.html`.

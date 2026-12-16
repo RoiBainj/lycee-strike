@@ -1,0 +1,7 @@
+{"name":"pop","description":"Canon a burgers : 'thoump' pneumatique de dessin anime, sine saturee qui tombe + bouffee d'air.",
+ "layers":[
+  {"wave":"sine","freq":[[0,190],[0.16,52]],"env":{"attack":0.002,"hold":0.03,"release":0.16,"curve":2.5},"drive":1.2,"lead":true},
+  {"wave":"noise","env":{"attack":0.001,"hold":0.01,"release":0.09,"curve":2},"filters":[{"type":"bandpass","cutoff":[[0,1400],[0.1,500]],"q":1.2}],"gain_db":-5},
+  {"wave":"noise","env":{"attack":0.0005,"release":0.006},"filters":[{"type":"highpass","cutoff":2500}],"gain_db":-10}],
+ "master":{"lufs":-15,"peak_db":-1,"highpass":40},"vary":{"pitch":1,"gain_db":1},"render":{"variants":2},
+ "expect":{"pitch":"falling","duration":[0.12,0.3]}}
