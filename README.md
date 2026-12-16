@@ -59,7 +59,7 @@ diffuse l'état du match ; s'il quitte, un autre reprend la partie en cours.
 
 - Barre d'onglets en haut : **Jouer**, **Casier**, **Défis**, **Options**, avec ton niveau à droite.
 - Ton prof en 3D dans le hall d'entrée du bâtiment F ; en ligne, les joueurs de ta salle apparaissent à côté de toi avec leur pseudo.
-- **Jouer** : carte du mode (clic pour choisir parmi les 7 modes en grandes cartes), pseudo et code de salle pour les modes en ligne, gros bouton JOUER en bas à droite.
+- **Jouer** : à gauche ton niveau et les défis du jour ; au centre ton prof sur un socle lumineux, avec des places « + » pour inviter des amis (copie le code de salle) ; en bas à droite l'encadré du mode (« Changer de mode » ouvre les 7 modes en grandes cartes) au-dessus du gros bouton JOUER ; une barre d'infos en bas.
 - **Casier** : choix du prof (le modèle 3D se met à jour, glisser pour le faire tourner), réticule et couleur d'arme.
 - **Défis** : niveau, défis du jour, classement en ligne, ennemis. **Options** : réglages et commandes.
 - Sons d'interface originaux faits par synthèse (survol, onglet, choix du perso, bouton JOUER).
