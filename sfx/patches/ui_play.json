@@ -1,0 +1,8 @@
+{"name":"ui_play","description":"Gros bouton JOUER : souffle qui monte, coup sourd et accord brillant.","key":"C major",
+ "layers":[{"wave":"noise","env":{"attack":0.16,"hold":0.01,"release":0.12,"curve":2},"filters":[{"type":"bandpass","cutoff":[[0,300],[0.18,3500]],"q":1.5}],"gain_db":-6},
+  {"wave":"sine","freq":[[0,110],[0.15,48]],"env":{"attack":0.002,"hold":0.03,"release":0.15,"curve":2.5},"drive":1,"at":[0.17],"gain_db":-2},
+  {"wave":"triangle","freq":"C5","env":{"attack":0.003,"hold":0.05,"release":0.35,"curve":2.5},"at":[0.17],"gain_db":-6},
+  {"wave":"triangle","freq":"E5","env":{"attack":0.003,"hold":0.05,"release":0.35,"curve":2.5},"at":[0.17],"gain_db":-7},
+  {"wave":"triangle","freq":"G5","env":{"attack":0.003,"hold":0.05,"release":0.35,"curve":2.5},"at":[0.17],"gain_db":-7},
+  {"wave":"sine","freq":"C6","fm":{"ratio":2,"index":[[0,1.5],[0.3,0.2]]},"env":{"attack":0.002,"hold":0.05,"release":0.4,"curve":2.5},"at":[0.17],"gain_db":-5,"lead":true}],
+ "master":{"lufs":-16,"peak_db":-1,"highpass":40,"reverb":{"mix":0.12,"decay":0.5}},"expect":{"duration":[0.4,1.0],"allow":["silence"]}}

@@ -1,0 +1,4 @@
+{"name":"ui_tab","description":"Changement d'onglet : souffle qui file vers le haut + petite note.","key":"C major",
+ "layers":[{"wave":"noise","env":{"attack":0.03,"hold":0.01,"release":0.07,"curve":2},"filters":[{"type":"bandpass","cutoff":[[0,700],[0.1,3200]],"q":1.8}],"gain_db":-4},
+  {"wave":"triangle","freq":"G6","env":{"attack":0.002,"hold":0.02,"release":0.08,"curve":2.5},"at":[0.04],"lead":true}],
+ "master":{"lufs":-22,"peak_db":-1,"highpass":250},"expect":{"duration":[0.08,0.2]}}

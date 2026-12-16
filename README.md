@@ -55,6 +55,15 @@ diffuse l'état du match ; s'il quitte, un autre reprend la partie en cours.
 | `tools/build.sh` | Regénère `site/g/` après une modification de `Lycee_Strike.html`. |
 | `apercu/` | Captures d'écran. |
 
+## Menu (lobby)
+
+- Barre d'onglets en haut : **Jouer**, **Casier**, **Défis**, **Options**, avec ton niveau à droite.
+- Ton prof en 3D dans le hall d'entrée du bâtiment F ; en ligne, les joueurs de ta salle apparaissent à côté de toi avec leur pseudo.
+- **Jouer** : carte du mode (clic pour choisir parmi les 7 modes en grandes cartes), pseudo et code de salle pour les modes en ligne, gros bouton JOUER en bas à droite.
+- **Casier** : choix du prof (le modèle 3D se met à jour, glisser pour le faire tourner), réticule et couleur d'arme.
+- **Défis** : niveau, défis du jour, classement en ligne, ennemis. **Options** : réglages et commandes.
+- Sons d'interface originaux faits par synthèse (survol, onglet, choix du perso, bouton JOUER).
+
 ## Sons et effets visuels
 
 - **Vrais tirs enregistrés** (Free Firearm Sound Library, CC0) : un son par famille d'arme (fusil d'assaut, pistolet-mitrailleur, pistolet, revolver, fusil de précision), plusieurs variantes jouées au hasard.

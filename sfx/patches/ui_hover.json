@@ -1,0 +1,4 @@
+{"name":"ui_hover","description":"Survol d'un bouton du lobby : petit 'tic' doux et aigu.","key":"C major",
+ "layers":[{"wave":"triangle","freq":"E6","env":{"attack":0.001,"hold":0.005,"release":0.03,"curve":2}},
+  {"wave":"noise","env":{"attack":0.0005,"release":0.006},"filters":[{"type":"highpass","cutoff":4000}],"gain_db":-16}],
+ "master":{"lufs":-27,"peak_db":-1,"highpass":400},"expect":{"duration":[0.02,0.08]}}

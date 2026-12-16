@@ -11,3 +11,4 @@ Construits par `tools/sfx_build.py` (sons → `site/s/`) et `tools/fx_build.py` 
 | Chargeur vide | Residue SFX (FacadeGaikan, opengameart.org/content/residue-sfx) | CC0 1.0 |
 | Coup dans le vide, lancer de craie, canon à burgers, lance-ballons, craie qui rebondit | Synthèse maison (`sfx/patches/*.json`, outil game-sfx) | — |
 | Fumée, éclairs, étoiles, arc de coup, anneau, éclats | Kenney, Particle Pack (opengameart.org/content/particle-pack-80-sprites) | CC0 1.0 |
+| Sons du menu (survol, onglet, choix du perso, JOUER) | Synthèse maison (`sfx/patches/ui_*.json`) | — |
