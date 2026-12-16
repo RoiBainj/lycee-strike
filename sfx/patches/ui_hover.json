@@ -1,4 +1,69 @@
-{"name":"ui_hover","description":"Survol d'un bouton du lobby : petit 'tic' doux et aigu.","key":"C major",
- "layers":[{"wave":"triangle","freq":"E6","env":{"attack":0.001,"hold":0.005,"release":0.03,"curve":2}},
-  {"wave":"noise","env":{"attack":0.0005,"release":0.006},"filters":[{"type":"highpass","cutoff":4000}],"gain_db":-16}],
- "master":{"lufs":-27,"peak_db":-1,"highpass":400},"expect":{"duration":[0.02,0.08]}}
+{
+ "name": "ui_hover",
+ "description": "Survol : micro 'tic' de verre, tres court, doux, 3 variantes pour ne pas sonner mecanique.",
+ "layers": [
+  {
+   "wave": "noise",
+   "env": {
+    "attack": 0.0005,
+    "hold": 0.001,
+    "release": 0.007,
+    "curve": 3
+   },
+   "filters": [
+    {
+     "type": "highpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "lowpass",
+     "cutoff": 12000
+    }
+   ],
+   "gain_db": -10
+  },
+  {
+   "wave": "sine",
+   "freq": "A6",
+   "fm": {
+    "ratio": 2,
+    "index": [
+     [
+      0,
+      0.6
+     ],
+     [
+      0.04,
+      0.15
+     ]
+    ]
+   },
+   "env": {
+    "attack": 0.002,
+    "hold": 0.02,
+    "release": 0.04,
+    "curve": 2.5
+   },
+   "gain_db": 0
+  }
+ ],
+ "master": {
+  "lufs": -28,
+  "peak_db": -1,
+  "highpass": 600
+ },
+ "vary": {
+  "pitch": 0.3,
+  "gain_db": 1
+ },
+ "render": {
+  "variants": 3
+ },
+ "expect": {
+  "duration": [
+   0.02,
+   0.1
+  ]
+ },
+ "key": "D major"
+}

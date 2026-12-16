@@ -1,0 +1,77 @@
+{
+ "name": "ui_click",
+ "description": "Clic : claquement net + petite note ronde + leger corps grave, sans queue.",
+ "layers": [
+  {
+   "wave": "noise",
+   "env": {
+    "attack": 0.0005,
+    "hold": 0.001,
+    "release": 0.007,
+    "curve": 3
+   },
+   "filters": [
+    {
+     "type": "highpass",
+     "cutoff": 3500
+    },
+    {
+     "type": "lowpass",
+     "cutoff": 10000
+    }
+   ],
+   "gain_db": -4
+  },
+  {
+   "wave": "triangle",
+   "freq": "D6",
+   "env": {
+    "attack": 0.002,
+    "hold": 0.01,
+    "release": 0.05,
+    "curve": 2.5
+   },
+   "gain_db": 0
+  },
+  {
+   "wave": "sine",
+   "freq": [
+    [
+     0,
+     220
+    ],
+    [
+     0.04,
+     140
+    ]
+   ],
+   "env": {
+    "attack": 0.002,
+    "hold": 0.01,
+    "release": 0.04,
+    "curve": 2.5
+   },
+   "drive": 0.3,
+   "gain_db": -12
+  }
+ ],
+ "master": {
+  "lufs": -22,
+  "peak_db": -1,
+  "highpass": 150
+ },
+ "vary": {
+  "pitch": 0.2,
+  "gain_db": 1
+ },
+ "render": {
+  "variants": 2
+ },
+ "expect": {
+  "duration": [
+   0.03,
+   0.12
+  ]
+ },
+ "key": "D major"
+}

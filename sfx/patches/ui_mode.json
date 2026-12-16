@@ -1,0 +1,125 @@
+{
+ "name": "ui_mode",
+ "description": "Mode choisi : deux notes A5 -> D6 qui montent, corps et petit coup sourd.",
+ "layers": [
+  {
+   "wave": "noise",
+   "env": {
+    "attack": 0.0005,
+    "hold": 0.001,
+    "release": 0.007,
+    "curve": 3
+   },
+   "filters": [
+    {
+     "type": "highpass",
+     "cutoff": 3500
+    },
+    {
+     "type": "lowpass",
+     "cutoff": 10000
+    }
+   ],
+   "gain_db": -6
+  },
+  {
+   "wave": "sine",
+   "freq": [
+    [
+     0,
+     180
+    ],
+    [
+     0.08,
+     90
+    ]
+   ],
+   "env": {
+    "attack": 0.002,
+    "hold": 0.01,
+    "release": 0.08,
+    "curve": 2.5
+   },
+   "drive": 0.8,
+   "gain_db": -10
+  },
+  {
+   "wave": "sine",
+   "freq": [
+    [
+     0,
+     "A5"
+    ],
+    [
+     0.07,
+     "A5"
+    ],
+    [
+     0.07,
+     "D6"
+    ]
+   ],
+   "fm": {
+    "ratio": 2,
+    "index": [
+     [
+      0,
+      1.3
+     ],
+     [
+      0.3,
+      0.2
+     ]
+    ]
+   },
+   "env": {
+    "attack": 0.002,
+    "hold": 0.09,
+    "release": 0.28,
+    "curve": 2.5
+   },
+   "lead": true
+  },
+  {
+   "wave": "triangle",
+   "freq": [
+    [
+     0,
+     "A4"
+    ],
+    [
+     0.07,
+     "A4"
+    ],
+    [
+     0.07,
+     "D5"
+    ]
+   ],
+   "env": {
+    "attack": 0.002,
+    "hold": 0.09,
+    "release": 0.18,
+    "curve": 2.5
+   },
+   "gain_db": -9
+  }
+ ],
+ "master": {
+  "lufs": -20,
+  "peak_db": -1,
+  "highpass": 120,
+  "reverb": {
+   "mix": 0.1,
+   "decay": 0.45
+  }
+ },
+ "expect": {
+  "pitch": "rising",
+  "duration": [
+   0.25,
+   0.8
+  ]
+ },
+ "key": "D major"
+}

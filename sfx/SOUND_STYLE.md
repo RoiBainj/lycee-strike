@@ -7,3 +7,4 @@
 
 ## Décisions
 - 2026-12-16 : remplacement des sons de bruit filtré par des banques CC0 ; en attente d'écoute par l'utilisateur.
+- 2026-12-16 : sons du menu refaits en version premium, tous en ré majeur avec la même petite salle : survol (3 variantes), clic (2), onglet, ouverture/fermeture du choix de mode, mode choisi, choix du prof, invitation, JOUER. En attente d'écoute.

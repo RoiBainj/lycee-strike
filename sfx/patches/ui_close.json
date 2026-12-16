@@ -1,0 +1,90 @@
+{
+ "name": "ui_close",
+ "description": "Fermeture / retour : souffle qui redescend + note grave douce.",
+ "layers": [
+  {
+   "wave": "noise",
+   "env": {
+    "attack": 0.03,
+    "hold": 0.005,
+    "release": 0.13,
+    "curve": 2
+   },
+   "filters": [
+    {
+     "type": "bandpass",
+     "cutoff": [
+      [
+       0,
+       2600
+      ],
+      [
+       0.16,
+       400
+      ]
+     ],
+     "q": 1.4
+    }
+   ],
+   "gain_db": -6
+  },
+  {
+   "wave": "sine",
+   "freq": "A5",
+   "fm": {
+    "ratio": 2,
+    "index": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.16,
+      0.15
+     ]
+    ]
+   },
+   "env": {
+    "attack": 0.002,
+    "hold": 0.02,
+    "release": 0.16,
+    "curve": 2.5
+   },
+   "gain_db": -6,
+   "at": [
+    0.02
+   ],
+   "lead": true
+  },
+  {
+   "wave": "triangle",
+   "freq": "D5",
+   "env": {
+    "attack": 0.002,
+    "hold": 0.01,
+    "release": 0.1,
+    "curve": 2.5
+   },
+   "gain_db": -12,
+   "at": [
+    0.02
+   ]
+  }
+ ],
+ "master": {
+  "lufs": -23,
+  "peak_db": -1,
+  "highpass": 150,
+  "reverb": {
+   "mix": 0.1,
+   "decay": 0.45
+  }
+ },
+ "expect": {
+  "duration": [
+   0.15,
+   0.5
+  ]
+ },
+ "key": "D major"
+}

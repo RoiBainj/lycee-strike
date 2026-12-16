@@ -1,8 +1,257 @@
-{"name":"ui_play","description":"Gros bouton JOUER : souffle qui monte, coup sourd et accord brillant.","key":"C major",
- "layers":[{"wave":"noise","env":{"attack":0.16,"hold":0.01,"release":0.12,"curve":2},"filters":[{"type":"bandpass","cutoff":[[0,300],[0.18,3500]],"q":1.5}],"gain_db":-6},
-  {"wave":"sine","freq":[[0,110],[0.15,48]],"env":{"attack":0.002,"hold":0.03,"release":0.15,"curve":2.5},"drive":1,"at":[0.17],"gain_db":-2},
-  {"wave":"triangle","freq":"C5","env":{"attack":0.003,"hold":0.05,"release":0.35,"curve":2.5},"at":[0.17],"gain_db":-6},
-  {"wave":"triangle","freq":"E5","env":{"attack":0.003,"hold":0.05,"release":0.35,"curve":2.5},"at":[0.17],"gain_db":-7},
-  {"wave":"triangle","freq":"G5","env":{"attack":0.003,"hold":0.05,"release":0.35,"curve":2.5},"at":[0.17],"gain_db":-7},
-  {"wave":"sine","freq":"C6","fm":{"ratio":2,"index":[[0,1.5],[0.3,0.2]]},"env":{"attack":0.002,"hold":0.05,"release":0.4,"curve":2.5},"at":[0.17],"gain_db":-5,"lead":true}],
- "master":{"lufs":-16,"peak_db":-1,"highpass":40,"reverb":{"mix":0.12,"decay":0.5}},"expect":{"duration":[0.4,1.0],"allow":["silence"]}}
+{
+ "name": "ui_play",
+ "description": "Gros bouton JOUER : montee d'air (riser) + sub qui tape + accord D majeur large (triangles desaccordes) + cloche D7 + scintillement, petite salle.",
+ "layers": [
+  {
+   "wave": "noise",
+   "env": {
+    "attack": 0.3,
+    "hold": 0.005,
+    "release": 0.020000000000000018,
+    "curve": 2
+   },
+   "filters": [
+    {
+     "type": "bandpass",
+     "cutoff": [
+      [
+       0,
+       200
+      ],
+      [
+       0.32,
+       5000
+      ]
+     ],
+     "q": 1.2
+    }
+   ],
+   "gain_db": -6
+  },
+  {
+   "wave": "saw",
+   "freq": [
+    [
+     0,
+     "D3"
+    ],
+    [
+     0.3,
+     "D4"
+    ]
+   ],
+   "env": {
+    "attack": 0.25,
+    "hold": 0.02,
+    "release": 0.05,
+    "curve": 2
+   },
+   "filters": [
+    {
+     "type": "lowpass",
+     "cutoff": [
+      [
+       0,
+       400
+      ],
+      [
+       0.3,
+       2400
+      ]
+     ]
+    }
+   ],
+   "gain_db": -16,
+   "detune_cents": 12
+  },
+  {
+   "wave": "sine",
+   "freq": [
+    [
+     0,
+     120
+    ],
+    [
+     0.3,
+     40
+    ]
+   ],
+   "env": {
+    "attack": 0.002,
+    "hold": 0.01,
+    "release": 0.3,
+    "curve": 2.5
+   },
+   "drive": 1.4,
+   "gain_db": 0,
+   "at": [
+    0.32
+   ]
+  },
+  {
+   "wave": "noise",
+   "env": {
+    "attack": 0.0005,
+    "hold": 0.001,
+    "release": 0.007,
+    "curve": 3
+   },
+   "filters": [
+    {
+     "type": "highpass",
+     "cutoff": 2500
+    },
+    {
+     "type": "lowpass",
+     "cutoff": 9000
+    }
+   ],
+   "gain_db": -6,
+   "at": [
+    0.32
+   ]
+  },
+  {
+   "wave": "triangle",
+   "freq": "D5",
+   "env": {
+    "attack": 0.004,
+    "hold": 0.08,
+    "release": 0.6,
+    "curve": 2.5
+   },
+   "at": [
+    0.32
+   ],
+   "gain_db": -8,
+   "detune_cents": 10
+  },
+  {
+   "wave": "triangle",
+   "freq": "F#5",
+   "env": {
+    "attack": 0.004,
+    "hold": 0.08,
+    "release": 0.6,
+    "curve": 2.5
+   },
+   "at": [
+    0.32
+   ],
+   "gain_db": -9,
+   "detune_cents": 10
+  },
+  {
+   "wave": "triangle",
+   "freq": "A5",
+   "env": {
+    "attack": 0.004,
+    "hold": 0.08,
+    "release": 0.6,
+    "curve": 2.5
+   },
+   "at": [
+    0.32
+   ],
+   "gain_db": -9,
+   "detune_cents": 10
+  },
+  {
+   "wave": "sine",
+   "freq": "D6",
+   "fm": {
+    "ratio": 2,
+    "index": [
+     [
+      0,
+      1.4
+     ],
+     [
+      0.7,
+      0.15
+     ]
+    ]
+   },
+   "env": {
+    "attack": 0.002,
+    "hold": 0.02,
+    "release": 0.7,
+    "curve": 2.5
+   },
+   "gain_db": -5,
+   "at": [
+    0.32
+   ],
+   "lead": true
+  },
+  {
+   "wave": "sine",
+   "freq": "D7",
+   "fm": {
+    "ratio": 2,
+    "index": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.6,
+      0.15
+     ]
+    ]
+   },
+   "env": {
+    "attack": 0.002,
+    "hold": 0.02,
+    "release": 0.6,
+    "curve": 2.5
+   },
+   "gain_db": -12,
+   "at": [
+    0.36
+   ]
+  },
+  {
+   "wave": "noise",
+   "env": {
+    "attack": 0.03,
+    "hold": 0.05,
+    "release": 0.5,
+    "curve": 2
+   },
+   "filters": [
+    {
+     "type": "highpass",
+     "cutoff": 6500
+    },
+    {
+     "type": "lowpass",
+     "cutoff": 12000
+    }
+   ],
+   "at": [
+    0.33
+   ],
+   "gain_db": -20
+  }
+ ],
+ "master": {
+  "lufs": -15,
+  "peak_db": -1,
+  "highpass": 35,
+  "reverb": {
+   "mix": 0.16,
+   "decay": 0.8
+  }
+ },
+ "expect": {
+  "duration": [
+   0.8,
+   2.0
+  ],
+  "allow": [
+   "silence"
+  ]
+ },
+ "key": "D major"
+}

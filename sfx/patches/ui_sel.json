@@ -1,4 +1,192 @@
-{"name":"ui_sel","description":"Choix d'un perso : deux notes qui montent, cloche douce.","key":"C major",
- "layers":[{"wave":"sine","freq":[[0,"E6"],[0.07,"E6"],[0.07,"B6"]],"fm":{"ratio":2,"index":[[0,1.2],[0.25,0.2]]},"env":{"attack":0.002,"hold":0.08,"release":0.2,"curve":2.5},"lead":true},
-  {"wave":"triangle","freq":[[0,"E5"],[0.07,"E5"],[0.07,"B5"]],"env":{"attack":0.002,"hold":0.08,"release":0.15,"curve":2.5},"gain_db":-8}],
- "master":{"lufs":-20,"peak_db":-1,"highpass":200,"reverb":{"mix":0.12,"decay":0.4}},"expect":{"pitch":"rising","duration":[0.2,0.6]}}
+{
+ "name": "ui_sel",
+ "description": "Choix d'un prof : verrouillage = coup sourd + arpege brillant D6 F#6 A6 D7 + scintillement.",
+ "layers": [
+  {
+   "wave": "noise",
+   "env": {
+    "attack": 0.0005,
+    "hold": 0.001,
+    "release": 0.007,
+    "curve": 3
+   },
+   "filters": [
+    {
+     "type": "highpass",
+     "cutoff": 3500
+    },
+    {
+     "type": "lowpass",
+     "cutoff": 10000
+    }
+   ],
+   "gain_db": -4
+  },
+  {
+   "wave": "sine",
+   "freq": [
+    [
+     0,
+     160
+    ],
+    [
+     0.12,
+     70
+    ]
+   ],
+   "env": {
+    "attack": 0.002,
+    "hold": 0.01,
+    "release": 0.12,
+    "curve": 2.5
+   },
+   "drive": 1,
+   "gain_db": -6
+  },
+  {
+   "wave": "sine",
+   "freq": "D6",
+   "fm": {
+    "ratio": 2,
+    "index": [
+     [
+      0,
+      1.2
+     ],
+     [
+      0.3,
+      0.15
+     ]
+    ]
+   },
+   "env": {
+    "attack": 0.002,
+    "hold": 0.02,
+    "release": 0.3,
+    "curve": 2.5
+   },
+   "gain_db": -2,
+   "lead": true
+  },
+  {
+   "wave": "sine",
+   "freq": "F#6",
+   "fm": {
+    "ratio": 2,
+    "index": [
+     [
+      0,
+      1.2
+     ],
+     [
+      0.3,
+      0.15
+     ]
+    ]
+   },
+   "env": {
+    "attack": 0.002,
+    "hold": 0.02,
+    "release": 0.3,
+    "curve": 2.5
+   },
+   "gain_db": -4,
+   "at": [
+    0.045
+   ]
+  },
+  {
+   "wave": "sine",
+   "freq": "A6",
+   "fm": {
+    "ratio": 2,
+    "index": [
+     [
+      0,
+      1.2
+     ],
+     [
+      0.3,
+      0.15
+     ]
+    ]
+   },
+   "env": {
+    "attack": 0.002,
+    "hold": 0.02,
+    "release": 0.3,
+    "curve": 2.5
+   },
+   "gain_db": -6,
+   "at": [
+    0.09
+   ]
+  },
+  {
+   "wave": "sine",
+   "freq": "D7",
+   "fm": {
+    "ratio": 2,
+    "index": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.45,
+      0.15
+     ]
+    ]
+   },
+   "env": {
+    "attack": 0.002,
+    "hold": 0.02,
+    "release": 0.45,
+    "curve": 2.5
+   },
+   "gain_db": -8,
+   "at": [
+    0.135
+   ]
+  },
+  {
+   "wave": "noise",
+   "env": {
+    "attack": 0.02,
+    "hold": 0.02,
+    "release": 0.25,
+    "curve": 2
+   },
+   "filters": [
+    {
+     "type": "highpass",
+     "cutoff": 6000
+    },
+    {
+     "type": "lowpass",
+     "cutoff": 11000
+    }
+   ],
+   "at": [
+    0.1
+   ],
+   "gain_db": -22
+  }
+ ],
+ "master": {
+  "lufs": -19,
+  "peak_db": -1,
+  "highpass": 60,
+  "reverb": {
+   "mix": 0.14,
+   "decay": 0.6
+  }
+ },
+ "expect": {
+  "duration": [
+   0.35,
+   1.2
+  ]
+ },
+ "key": "D major"
+}

@@ -1,0 +1,57 @@
+{
+ "name": "ui_invite",
+ "description": "Inviter un ami : petite harpe D6 F#6 (cordes pincees), amical.",
+ "layers": [
+  {
+   "wave": "pluck",
+   "freq": "D6",
+   "pluck": {
+    "decay": 0.6,
+    "brightness": 0.45,
+    "position": 0.2
+   }
+  },
+  {
+   "wave": "pluck",
+   "freq": "F#6",
+   "at": [
+    0.07
+   ],
+   "pluck": {
+    "decay": 0.7,
+    "brightness": 0.45,
+    "position": 0.2
+   },
+   "gain_db": -1
+  },
+  {
+   "wave": "pluck",
+   "freq": "A6",
+   "at": [
+    0.14
+   ],
+   "pluck": {
+    "decay": 0.8,
+    "brightness": 0.45,
+    "position": 0.2
+   },
+   "gain_db": -3
+  }
+ ],
+ "master": {
+  "lufs": -21,
+  "peak_db": -1,
+  "highpass": 200,
+  "reverb": {
+   "mix": 0.1,
+   "decay": 0.45
+  }
+ },
+ "expect": {
+  "duration": [
+   0.4,
+   1.5
+  ]
+ },
+ "key": "D major"
+}

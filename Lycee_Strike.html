@@ -2160,8 +2160,8 @@ spark:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAQAAAAAYLlVAAADhkl
 // ---------- Sons enregistrés (banques CC0) et effets visuels Kenney (CC0) ----------
 // Les sons sont dans /s/*.wav ; tant qu'ils ne sont pas chargés (ou s'ils échouent), le jeu garde ses sons de synthèse.
 var SNB={buf:{},last:{},go:false,base:window.LS_SND||'/s/',
- n:{g_ar:4,g_smg:1,g_pis:2,g_rev:2,g_snp:4,step:6,land:2,hurt:4,punch:3,boom:3,rumble:1,rl_out:0,rl_in:0,swap:0,empty:0,ui:0,kill:0,head:0,hit:0,click:0,pick:0,coins:0,balloon:2,pop:2,swing:3,throw:2,tick:3,ui_hover:0,ui_tab:0,ui_sel:0,ui_play:0},
- syn:{balloon:1,pop:1,swing:1,throw:1,tick:1}};
+ n:{g_ar:4,g_smg:1,g_pis:2,g_rev:2,g_snp:4,step:6,land:2,hurt:4,punch:3,boom:3,rumble:1,rl_out:0,rl_in:0,swap:0,empty:0,ui:0,kill:0,head:0,hit:0,click:0,pick:0,coins:0,balloon:2,pop:2,swing:3,throw:2,tick:3,ui_hover:3,ui_click:2,ui_tab:0,ui_sel:0,ui_play:0,ui_open:0,ui_close:0,ui_mode:0,ui_invite:0},
+ syn:{balloon:1,pop:1,swing:1,throw:1,tick:1,ui_hover:1,ui_click:1}};
 function sbLoad(){if(SNB.go||!AC)return;SNB.go=true;
  for(const k in SNB.n){const n=SNB.n[k],fs=n?Array.from({length:n},(_,i)=>k+'_'+(SNB.syn[k]?'0':'')+(i+1)):[k];
   for(const f of fs)fetch(SNB.base+f+'.wav').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((ok,ko)=>AC.decodeAudioData(ab,ok,ko))).then(b=>{(SNB.buf[k]=SNB.buf[k]||[]).push(b)}).catch(()=>{})}}
@@ -2176,7 +2176,7 @@ function sbPlay(k,vol,o){if(!AC)return false;sbLoad();const L=SNB.buf[k];if(!L||
 // arme -> famille de tirs et volume
 var GSND={mana:'g_ar',bertrand:'g_ar',mazouz:'g_snp',david:'g_snp',mittaine:'g_smg',sherif:'g_rev',viennot:'g_pis',nyls:'pop',thiago:'balloon'},
  GVOL={g_ar:.55,g_smg:.5,g_pis:.6,g_rev:.7,g_snp:.8,pop:.75,balloon:.6},
- SFXV={step:.55,land:.6,throw:.5,tick:.5,swing:.6,hurt:.75,punch:.7,ui:.45,pick:.55,coins:.5,swap:.5,empty:.6,kill:.4,head:.55,hit:.35,click:.35,ui_hover:.4,ui_tab:.5,ui_sel:.55,ui_play:.75},
+ SFXV={step:.55,land:.6,throw:.5,tick:.5,swing:.6,hurt:.75,punch:.7,ui:.45,pick:.55,coins:.5,swap:.5,empty:.6,kill:.4,head:.55,hit:.35,click:.35,ui_hover:.45,ui_click:.5,ui_tab:.5,ui_sel:.55,ui_play:.8,ui_open:.5,ui_close:.45,ui_mode:.55,ui_invite:.55},
  SFXF={land:'step',throw:'step',tick:'step',swing:'step',punch:'hurt',ui:'reload',pick:'reload',coins:'reload',swap:'reload'};
 var EMPT=0;
 function sfx(type,vol=1,wid){if(!AC)return;
@@ -2189,7 +2189,7 @@ function sfx(type,vol=1,wid){if(!AC)return;
  if(type==='kill'){if(sbPlay('kill',SFXV.kill*vol))return}
  sfxSynth(type,vol)}
 // clic des boutons de menu
-document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('button');if(b)sfx(b.dataset.snd||'click')},true);
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('button');if(b&&b.dataset.snd!=='none')sfx(b.dataset.snd||(b.closest('#over')?'ui_click':'click'))},true);
 
 // textures d'effets (Kenney Particle Pack, CC0), blanches avec transparence
 var FXT={};(function(){const L=new THREE.TextureLoader();for(const k in FXI)FXT[k]=L.load(FXI[k])})();
@@ -2316,12 +2316,12 @@ function lbBuild(){const O=$('over'),C=$('card');if(!O||!C||$('lbTop'))return;
  const lbl=t=>[...C.querySelectorAll('.lbl')].find(e=>e.textContent.indexOf(t)>=0);[lbl('Mode de jeu'),lbl('Choisis ton perso'),lbl('Les ennemis')].forEach(e=>e&&e.remove());
  C.querySelector('h1')&&(C.querySelector('h1').hidden=true);
  // onglet Jouer
- const pPlay=lbEl('div','lbP_play','lbP'),L=lbEl('div','lbL','lbBox'),mb=lbEl('button','lbMode');mb.type='button';mb.dataset.snd='ui_tab';mb.textContent='Changer de mode';
+ const pPlay=lbEl('div','lbP_play','lbP'),L=lbEl('div','lbL','lbBox'),mb=lbEl('button','lbMode');mb.type='button';mb.dataset.snd='ui_open';mb.textContent='Changer de mode';
  O.append(pPlay);pPlay.append(L);mb.addEventListener('click',()=>{O.classList.add('mdo');setTimeout(()=>{const s=document.querySelector('#modes button[aria-pressed=true]');s&&s.focus()},30)});
  L.append(lbEl('div','lbInfo'),$('endst'));
  const R=lbEl('div','lbR');pPlay.append(R);const MB=lbEl('div','lbMbox');R.append(MB,$('play'));MB.append(lbEl('div',null,'lbML','Mode de jeu'),lbEl('b','lbModeN'),$('mdesc'),$('mpbox'),mb);
  const BOT=lbEl('div','lbBot');pPlay.append(BOT,lbEl('div','lbPlus'),lbEl('div','lbToast'));BOT.append(lbEl('b',null,null,'Lycée'),$('sub'),$('tutob'));$('play').dataset.snd='ui_play';
- const MD=lbEl('div','lbModes'),mx=lbEl('button','lbModesX',null,'Retour');pPlay.append(MD);mx.type='button';mx.addEventListener('click',()=>O.classList.remove('mdo'));MD.append(mx,lbEl('div',null,'lbh','Choisis un mode'),$('modes'));
+ const MD=lbEl('div','lbModes'),mx=lbEl('button','lbModesX',null,'Retour');pPlay.append(MD);mx.type='button';mx.dataset.snd='ui_close';mx.addEventListener('click',()=>O.classList.remove('mdo'));$('modes').querySelectorAll('button').forEach(b=>b.dataset.snd='ui_mode');MD.append(mx,lbEl('div',null,'lbh','Choisis un mode'),$('modes'));
  $('modes').addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(()=>{O.classList.remove('mdo');lbModeName()},60)});
  // onglet Casier
  const pCas=lbEl('div','lbP_casier','lbP'),H=lbEl('div','lbHeroes','lbBox'),K=lbEl('div','lbCas','lbBox');O.append(pCas);pCas.append(H,K);H.append(lbEl('div',null,'lbh','Choisis ton prof'),$('heroes'));
@@ -2339,7 +2339,7 @@ function lbBuild(){const O=$('over'),C=$('card');if(!O||!C||$('lbTop'))return;
  addEventListener('pointerup',()=>LOB.drag=null);
  // changer de perso reconstruit le modèle 3D
  $('heroes').addEventListener('click',()=>setTimeout(()=>{LOB.key=''},0));
- addEventListener('keydown',e=>{if(e.key==='Escape'&&O.classList.contains('mdo'))O.classList.remove('mdo')});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&O.classList.contains('mdo')){O.classList.remove('mdo');sfx('ui_close')}});
  lbModeName();lbLvShow()}
 function lbTab(t){const O=$('over');LOB.tab=t;O.dataset.tab=t;O.classList.remove('mdo');document.querySelectorAll('#lbNav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))}
 function lbModeName(){const s=document.querySelector('#modes button[aria-pressed=true]');const n=s?s.childNodes[0].textContent:'Survie';if($('lbModeN'))$('lbModeN').textContent=n;if($('lbPlayMode'))$('lbPlayMode').textContent=n}
@@ -2353,7 +2353,7 @@ function lbInfo(){const E=$('lbInfo');if(!E||typeof XP!=='object')return;const L
  E.append(c1,c2)}
 function lbToast(t){const e=$('lbToast');if(!e)return;e.textContent=t;e.classList.add('on');clearTimeout(LOB.tt);LOB.tt=setTimeout(()=>e.classList.remove('on'),2600)}
 function lbPlusClick(){const s=document.querySelector('#modes button[aria-pressed=true]'),m=s&&s.dataset.m,online=m==='ffa'||m==='son'||m==='inf'||(s&&/en ligne|équipes/i.test(s.textContent));
- if(online){const c=codeVal();try{navigator.clipboard&&navigator.clipboard.writeText(c)}catch(e){}lbToast('Code de salle « '+c+' » copié : envoie-le à tes amis, ils te rejoindront ici.')}
+ sfx(online?'ui_invite':'ui_open');if(online){const c=codeVal();try{navigator.clipboard&&navigator.clipboard.writeText(c)}catch(e){}lbToast('Code de salle « '+c+' » copié : envoie-le à tes amis, ils te rejoindront ici.')}
  else{lbToast('Choisis un mode en ligne pour jouer avec tes amis.');$('over').classList.add('mdo')}}
 function lbPads(){if(LOB.pads)return LOB.pads;LOB.pads=[];
  for(let i=0;i<4;i++){const g=new THREE.Group();const disk=new THREE.Mesh(new THREE.CylinderGeometry(.6,.66,.08,40),new THREE.MeshStandardMaterial({color:'#123a7a',metalness:.4,roughness:.35}));disk.position.y=.04;
@@ -2361,7 +2361,7 @@ function lbPads(){if(LOB.pads)return LOB.pads;LOB.pads=[];
   const glow=new THREE.Mesh(new THREE.PlaneGeometry(1.9,1.9),new THREE.MeshBasicMaterial({map:FXT.ring,color:new THREE.Color(.3,.9,1.6),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));glow.rotation.x=-Math.PI/2;glow.position.y=.09;
   const top=new THREE.Mesh(new THREE.CircleGeometry(.56,40),new THREE.MeshBasicMaterial({color:new THREE.Color(.2,.75,1.4),transparent:true,opacity:i?.35:.75,depthWrite:false,blending:THREE.AdditiveBlending}));top.rotation.x=-Math.PI/2;top.position.y=.086;
   g.add(disk,ring,glow,top);g.traverse(o=>{if(o.isMesh)o.raycast=()=>{}});g.visible=false;scene.add(g);g.userData.glow=glow;LOB.pads.push(g)}
- const P=$('lbPlus');if(P)for(let i=1;i<4;i++){const b=lbEl('button',null,null,'+');b.type='button';b.setAttribute('aria-label','Inviter un ami');b.title='Inviter un ami';b.addEventListener('click',lbPlusClick);P.append(b)}
+ const P=$('lbPlus');if(P)for(let i=1;i<4;i++){const b=lbEl('button',null,null,'+');b.type='button';b.setAttribute('aria-label','Inviter un ami');b.dataset.snd='none';b.title='Inviter un ami';b.addEventListener('click',lbPlusClick);P.append(b)}
  return LOB.pads}
 function lbLvShow(){const E=$('lbLv');if(!E||typeof XP!=='object')return;const L=lvOf(XP.xp);if(L===LOB.lv)return;LOB.lv=L;const a=xpAt(L),b=xpAt(L+1);E.innerHTML='';const s=lbEl('span',null,null,'Niv. '+L),i=lbEl('i'),f=lbEl('b');f.style.width=Math.round((XP.xp-a)/(b-a)*100)+'%';i.append(f);E.append(s,i)}
 // joueurs affichés : toi + ceux de ta salle (en ligne)
