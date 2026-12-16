@@ -2159,15 +2159,15 @@ flame:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAQAAAAAYLlVAAAFl0l
 spark:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAQAAAAAYLlVAAADhklEQVR42r2ZW2/jNhCFP17sOM1206ZA2wWK/f9/q6/FAtvGXkeWSE4fOKJoN30QvZT1ECQONLczZw6HRrjjY7BA4o6X+GbTAJYdQkAQaHPDN5o2gMHggEQq30pvB0xlHBw7IELJgVnrgm8sQH727InqzJyBlS7Yhvjnx+E54LFYrLphSpG6OLC4YHE4LAcesDh1wK53wTfAz6hJi+OA5agoSICtANkBA0sJsvkdH7hU70j6P9LDAVPBz2JwOHb8gGeH6ANpLQh9A/bn+B2OAw/siQhJv6NvCeoO2PHIM3BgUjqaS7SiGX0jAzg8e174jcATAxCJBYAryuAbR5DFY/mZPzjyzAmYqvxIPx6YzVscnp/4xCd+ZV+RkVmHhbUgnA3lSfjAC098VCKy61mgBYRLnB74kWcOWFxxL/Wi4iWtCxUfeGHHUOZBPRW6YSC7kNvwiV/4xl9akrk49BxG131wZOR3HpEr893GsVTmc8xf+JPPfC6zsUET2UYxYhVwJ/Z8uGk96cMDctOKFsHzzMhZjco60+0YyLEmAiOGI6+qD7J501cRoWMnMDFx4isXleVN8a/TA0Z1TyLgCAQcO74xkYgqzqU3CAXRk5ABHnjkC68k/ZsUpHz3DJj/oeU3IiMJuam99FPFcykEuPCVoHKUFvPrhtFSXyExMXLmhMcSSURiTxBKVYaMg8jExBnPhUQkkPSRnkczIZWOh4lXHBcCgaAZkF5MWLOd6O+REwPCxHQVeedxLCXZiYE3XVE0LinaHJhdeMQyVAjZYBbUZyDhI47xHZLq0ob5sCF6+Mpo9wQuDMWolI6RXoKkfrkwMvI3J+UAaSEi24CAhYqOvPEPA4mkLnQeRjUTRgIjA2c9mkrbus6uFiJznBkFF0Y9FabSjNIzA3JFSIGLxp624AG5araMgkHFaT2oNtmUZgfeOFd7oSZR1u5AwjIyYMuiUioe2AwDA1PRg7SQsW8ugCBEJgxxq2EkN0SUlA2ktKD03Zab/3SDEEsIss19gVQrqDyWpncmZTdRaqqfcwYo6ZctBUn+BEZFQfOdiV9p2lzFn2dgqCC4GRHVwizepF+24AFUF8Vya7YRBuQmA1OZA6vFWHsGllV0PhXewYOtW7JrKkptDNCaAanuRBZtwJYZqOsdr4awbHV1O3eBFJ3YPA3sHTywwHDDYfT+QeUODJi7ru+/w+dfE9sA3p5oyIAAAAAASUVORK5CYII='};
 // ---------- Sons enregistrés (banques CC0) et effets visuels Kenney (CC0) ----------
 // Les sons sont dans /s/*.wav ; tant qu'ils ne sont pas chargés (ou s'ils échouent), le jeu garde ses sons de synthèse.
-var SB={buf:{},last:{},go:false,base:window.LS_SND||'/s/',
+var SNB={buf:{},last:{},go:false,base:window.LS_SND||'/s/',
  n:{g_ar:4,g_smg:1,g_pis:2,g_rev:2,g_snp:4,step:6,land:2,hurt:4,punch:3,boom:3,rumble:1,rl_out:0,rl_in:0,swap:0,empty:0,ui:0,kill:0,head:0,hit:0,click:0,pick:0,coins:0,balloon:2,pop:2,swing:3,throw:2,tick:3,ui_hover:0,ui_tab:0,ui_sel:0,ui_play:0},
  syn:{balloon:1,pop:1,swing:1,throw:1,tick:1}};
-function sbLoad(){if(SB.go||!AC)return;SB.go=true;
- for(const k in SB.n){const n=SB.n[k],fs=n?Array.from({length:n},(_,i)=>k+'_'+(SB.syn[k]?'0':'')+(i+1)):[k];
-  for(const f of fs)fetch(SB.base+f+'.wav').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((ok,ko)=>AC.decodeAudioData(ab,ok,ko))).then(b=>{(SB.buf[k]=SB.buf[k]||[]).push(b)}).catch(()=>{})}}
+function sbLoad(){if(SNB.go||!AC)return;SNB.go=true;
+ for(const k in SNB.n){const n=SNB.n[k],fs=n?Array.from({length:n},(_,i)=>k+'_'+(SNB.syn[k]?'0':'')+(i+1)):[k];
+  for(const f of fs)fetch(SNB.base+f+'.wav').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((ok,ko)=>AC.decodeAudioData(ab,ok,ko))).then(b=>{(SNB.buf[k]=SNB.buf[k]||[]).push(b)}).catch(()=>{})}}
 // joue une variante au hasard (jamais deux fois la même d'affilée) ; o.rate, o.pan, o.lp (filtre), o.at (délai en s)
-function sbPlay(k,vol,o){if(!AC)return false;sbLoad();const L=SB.buf[k];if(!L||!L.length)return false;o=o||{};
- try{let i=Math.random()*L.length|0;if(L.length>1&&i===SB.last[k])i=(i+1)%L.length;SB.last[k]=i;
+function sbPlay(k,vol,o){if(!AC)return false;sbLoad();const L=SNB.buf[k];if(!L||!L.length)return false;o=o||{};
+ try{let i=Math.random()*L.length|0;if(L.length>1&&i===SNB.last[k])i=(i+1)%L.length;SNB.last[k]=i;
   const s=AC.createBufferSource();s.buffer=L[i];s.playbackRate.value=(o.rate||1)*(1+(Math.random()-.5)*(o.vr===undefined?.06:o.vr));
   const g=AC.createGain();g.gain.value=vol;let n=s;
   if(o.lp){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=o.lp;n=n.connect(f)}
