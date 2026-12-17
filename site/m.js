@@ -42,6 +42,12 @@ body.touch #top span{font-size:12px;padding:4px 9px}
 body.touch #board{top:calc(76px + env(safe-area-inset-top));left:calc(64px + env(safe-area-inset-left));font-size:11px;padding:5px 9px;min-width:120px;max-height:40vh;overflow:hidden}
 body.touch #keys{display:none}
 body.touch #vhint{display:none!important}
+body.touch #board{top:calc(104px + env(safe-area-inset-top));max-height:calc(100vh - 260px)}
+@media (max-height:520px){
+ body.touch #mmap{width:78px;height:78px;top:calc(6px + env(safe-area-inset-top));right:calc(124px + env(safe-area-inset-right))}
+ body.touch.lefty #mmap{left:auto;top:calc(76px + env(safe-area-inset-top));right:calc(64px + env(safe-area-inset-right));width:90px;height:90px}
+ body.touch #tuto{top:calc(44px + env(safe-area-inset-top));max-width:min(440px,46vw);padding:6px 14px}body.touch #tuto .tt{font-size:15px;margin:3px 0}body.touch #tuto .ts{font-size:11px}
+ body.touch #feed{top:calc(90px + env(safe-area-inset-top))}}
 @media (max-height:520px){body.touch h1{font-size:34px}body.touch #sub{font-size:14px;margin-bottom:10px}body.touch #heroes canvas{width:56px;height:56px}body.touch #heroes button{padding:6px}}`;
 document.head.appendChild(css);
 const css2=document.createElement('style');document.head.appendChild(css2);
