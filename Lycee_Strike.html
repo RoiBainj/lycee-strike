@@ -2838,9 +2838,7 @@ function lbInfo(){const E=$('lbInfo');if(!E||typeof XP!=='object')return;const L
   fb.style.width=Math.round(n/q[3]*100)+'%';br.append(fb);row.append(br,lbEl('em',null,null,n+' / '+q[3]),lbEl('i',null,null,'+150 XP'));r.append(lbEl('span',null,null,(D.done[i]?'✓ ':'')+q[1]),row);c2.append(r)});
  E.append(c1,c2)}
 function lbToast(t){const e=$('lbToast');if(!e)return;e.textContent=t;e.classList.add('on');clearTimeout(LOB.tt);LOB.tt=setTimeout(()=>e.classList.remove('on'),2600)}
-function lbPlusClick(){const s=document.querySelector('#modes button[aria-pressed=true]'),m=s&&s.dataset.m,online=m==='ffa'||m==='son'||m==='inf'||(s&&/en ligne|équipes/i.test(s.textContent));
- sfx(online?'ui_invite':'ui_open');if(online){const c=codeVal();try{navigator.clipboard&&navigator.clipboard.writeText(c)}catch(e){}lbToast('Code de salle « '+c+' » copié : envoie-le à tes amis, ils te rejoindront ici.')}
- else{lbToast('Choisis un mode en ligne pour jouer avec tes amis.');$('over').classList.add('mdo')}}
+function lbPlusClick(){sfx('ui_open');frOpen(true)}
 function lbPads(){if(LOB.pads)return LOB.pads;LOB.pads=[];
  for(let i=0;i<4;i++){const g=new THREE.Group();const disk=new THREE.Mesh(new THREE.CylinderGeometry(.6,.66,.08,40),new THREE.MeshStandardMaterial({color:'#123a7a',metalness:.4,roughness:.35}));disk.position.y=.04;
   const ring=new THREE.Mesh(new THREE.TorusGeometry(.6,.025,8,48),new THREE.MeshBasicMaterial({color:new THREE.Color(.5,1.6,2.4)}));ring.rotation.x=-Math.PI/2;ring.position.y=.085;
@@ -2851,8 +2849,9 @@ function lbPads(){if(LOB.pads)return LOB.pads;LOB.pads=[];
  return LOB.pads}
 function lbLvShow(){const E=$('lbLv');if(!E||typeof XP!=='object')return;const L=lvOf(XP.xp);if(L===LOB.lv)return;LOB.lv=L;const a=xpAt(L),b=xpAt(L+1);E.innerHTML='';const s=lbEl('span',null,null,'Niv. '+L),i=lbEl('i'),f=lbEl('b');f.style.width=Math.round((XP.xp-a)/(b-a)*100)+'%';i.append(f);E.append(s,i)}
 // joueurs affichés : toi + ceux de ta salle (en ligne)
-function lbCrew(){const c=[{h:hero,nm:typeof nick==='function'&&MP.mode==='multi'?nick():'Toi',me:1}];
- if(st.mode==='multi')for(const[k,a]of MP.av){if(c.length>=4)break;if(a.hero)c.push({h:a.hero,nm:a.nm||'Joueur'})}return c}
+function lbCrew(){const mem=typeof frMembers==='function'?frMembers():[];const c=[{h:hero,nm:typeof nick==='function'&&(MP.mode==='multi'||mem.length)?nick():'Toi',me:1}];
+ if(mem.length){for(const m of mem){if(c.length>=4)break;c.push({h:m.h,nm:m.nm})}}
+ else if(st.mode==='multi')for(const[k,a]of MP.av){if(c.length>=4)break;if(a.hero)c.push({h:a.hero,nm:a.nm||'Joueur'})}return c}
 // place devant la caméra du hall : on choisit la direction la plus dégagée depuis l'entrée
 function lbPose(){if(LOB.pose)return LOB.pose;const x0=pStart[0],z0=pStart[1];let best=null;
  for(let k=0;k<16;k++){const a=k/16*6.283,dx=Math.cos(a),dz=Math.sin(a);let d=0;while(d<9&&!blocks(x0+dx*(d+.3),z0+dz*(d+.3),0))d+=.25;
@@ -2887,6 +2886,139 @@ var LBH=null,LBHT=0;document.addEventListener('pointerover',e=>{if(e.pointerType
 // le contexte audio démarre au premier geste dans le menu, pour que les menus aient du son
 document.addEventListener('pointerdown',()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();sbLoad()}catch(e){}},true);
 lbBuild();
+// ---------- Amis : code ami, groupe, lancer les modes ensemble ----------
+// Chaque joueur a un code ami (6 caractères, gardé sur l'appareil) et diffuse son état dans son propre canal « ami-CODE ».
+// Ses amis écoutent ce canal : ils le voient en ligne, voient son perso, et peuvent le rejoindre ou l'inviter dans un groupe.
+// Le code de partie (salle-101…) reste utilisable à côté, pour rejoindre n'importe qui sans être ami.
+var FR={code:'',list:[],pres:{},ch:new Map(),own:null,ownP:null,dead:false,party:'',inv:[],rq:[],seen:new Set(),lis:false,lisT:0,open:false,on:false,pkey:'',bkey:'',pend:''};
+const FRMULTI=['ffa','son','inf','coop'],FRALPHA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function frCodeOk(c){return typeof c==='string'&&/^[A-HJKMNP-Z2-9]{6}$/.test(c)}
+try{FR.code=localStorage.getItem('ls-fcode')||''}catch(e){}
+if(!frCodeOk(FR.code)){FR.code='';for(let i=0;i<6;i++)FR.code+=FRALPHA[Math.random()*FRALPHA.length|0];try{localStorage.setItem('ls-fcode',FR.code)}catch(e){}}
+try{FR.list=(JSON.parse(localStorage.getItem('ls-friends')||'[]')||[]).filter(f=>f&&frCodeOk(f.c)).slice(0,8).map(f=>({c:f.c,nm:String(f.nm||'Ami').slice(0,14)}))}catch(e){FR.list=[]}
+try{FR.on=localStorage.getItem('ls-fr-on')==='1'}catch(e){}
+try{const u=new URL(location.href),a=(u.searchParams.get('ami')||'').toUpperCase();if(a){u.searchParams.delete('ami');history.replaceState(null,'',u.pathname+u.search+u.hash);FR.pend=a}}catch(e){}
+function frSave(){try{localStorage.setItem('ls-friends',JSON.stringify(FR.list))}catch(e){}}
+function frOptIn(){if(!FR.on){FR.on=true;try{localStorage.setItem('ls-fr-on','1')}catch(e){}}}
+function frFresh(c){const p=FR.pres[c];return p&&Date.now()-p.t<(FR.lis?5000:60000)?p:null}
+function frHero(id){return HEROES.find(x=>x.id===id)||HEROES[0]}
+function frModeName(gm){const b=document.querySelector('#modes button[data-m="'+gm+'"]');return b?b.childNodes[0].textContent:'Partie'}
+function frClean(pr,c){if(!pr||typeof pr!=='object'||pr.v!==3||pr.c!==c||pr.msg)return null;const s=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+ const pm=Array.isArray(pr.pm)?pr.pm.slice(0,6).filter(m=>m&&frCodeOk(m.c)).map(m=>({c:m.c,nm:s(m.nm,14)||'Prof',hr:s(m.hr,16),lv:Math.max(0,num(m.lv)|0)})):[];
+ return{c,nm:s(pr.nm,14)||'Prof',hr:s(pr.hr,16),lv:Math.max(0,num(pr.lv)|0),st:pr.st==='g'?'g':'l',gm:s(pr.gm,8),rm:s(pr.rm,12).toLowerCase().replace(/[^a-z0-9-]/g,''),pt:frCodeOk(pr.pt)?pr.pt:'',pm}}
+// membres du groupe (sans toi) : le chef les lit chez ses amis, les autres dans la liste que diffuse le chef
+function frMembers(){const out=[];if(!FR||!FR.party)return out;
+ if(FR.party===FR.code){for(const f of FR.list){const p=frFresh(f.c);if(p&&p.pt===FR.code)out.push({c:f.c,nm:p.nm,h:frHero(p.hr),lv:p.lv})}}
+ else{const hp=frFresh(FR.party);if(hp){out.push({c:FR.party,nm:hp.nm,h:frHero(hp.hr),lv:hp.lv});for(const m of hp.pm)if(m.c!==FR.code&&out.length<3)out.push({c:m.c,nm:m.nm,h:frHero(m.hr),lv:m.lv})}}
+ return out.slice(0,3)}
+function frPres(){const host=FR.party===FR.code;
+ return{v:3,c:FR.code,nm:nick(),hr:hero.id,lv:lvOf(XP.xp),st:lbActive()?'l':'g',gm:GM,rm:MP.room&&st.mode==='multi'?MP.code:'',pt:FR.party,pm:host?frMembers().map(m=>({c:m.c,nm:m.nm,hr:m.h.id,lv:m.lv})):undefined}}
+function frJoinable(p){return !!p&&p.st==='g'&&!!p.rm&&FRMULTI.includes(p.gm)&&!(MP.room&&st.mode==='multi'&&MP.code===p.rm&&MP.kind===p.gm)}
+function frNotify(t){try{if(lbActive())lbToast(t);else msg(t,3000)}catch(e){}}
+// messages (demande d'ami, invitation) : on se connecte 4 s au canal du destinataire et on y pose le message
+function frSend(c,m){getLobby().then(l=>l&&l.join('ami-'+c.toLowerCase())).then(r=>{if(!r)return;r.presence({v:3,msg:Object.assign({id:'m'+Math.random().toString(36).slice(2,10),c:FR.code,nm:nick()},m)});setTimeout(()=>{try{r.leave()}catch(e){}},4000)}).catch(()=>{})}
+function frOwnPeers(ch){for(const p of ch.peers){if(p.sameTab)continue;const pr=p.presence,m=pr&&pr.v===3&&pr.msg;if(!m||typeof m!=='object')continue;
+ const id=String(m.id||'').slice(0,20),c=m.c;if(!id||FR.seen.has(id)||!frCodeOk(c)||c===FR.code)continue;FR.seen.add(id);if(FR.seen.size>300)FR.seen.clear();const nm=String(m.nm||'Prof').slice(0,14);
+ if(m.t==='rq'){if(!FR.list.some(f=>f.c===c)&&!FR.rq.some(r=>r.c===c)&&FR.rq.length<5){FR.rq.push({c,nm});frNotify(nm+' veut devenir ton ami')}}
+ else if(m.t==='inv'){FR.inv=FR.inv.filter(i=>i.c!==c);FR.inv.push({c,nm,t:Date.now()});frNotify(nm+' t\'invite dans son groupe');try{sfx('ui_invite')}catch(e){}}}}
+function frOwn(){if(FR.own||FR.ownP||FR.dead||!FR.on)return;FR.ownP=getLobby().then(l=>l&&l.join('ami-'+FR.code.toLowerCase())).then(r=>{if(!r){FR.dead=true;return}FR.own=r;r.onPeers(frOwnPeers)}).catch(()=>{FR.dead=true})}
+function frListen(want){if(want&&!FR.lis){FR.lis=true;FR.lisT=Date.now()}if(!want&&FR.lis)FR.lis=false;
+ for(const[c,o]of FR.ch)if(!want||!FR.list.some(f=>f.c===c)){if(o.r)o.r.leave().catch(()=>{});FR.ch.delete(c)}
+ if(!want)return;
+ for(const f of FR.list){if(FR.ch.has(f.c))continue;const o={r:null};FR.ch.set(f.c,o);
+  getLobby().then(l=>l&&l.join('ami-'+f.c.toLowerCase(),{listen:true})).then(r=>{if(!r)return;if(FR.ch.get(f.c)!==o){r.leave().catch(()=>{});return}o.r=r;
+   r.onPeers(ch=>{for(const p of ch.peers){if(p.sameTab)continue;const q=frClean(p.presence,f.c);if(q){q.t=Date.now();FR.pres[f.c]=q}}})}).catch(()=>{if(FR.ch.get(f.c)===o)FR.ch.delete(f.c)})}}
+function frAdd(c,nm,quiet){c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(!frCodeOk(c)){frNotify('Code ami invalide : 6 caractères');return false}if(c===FR.code){frNotify('C\'est ton propre code !');return false}
+ if(FR.list.some(f=>f.c===c)){frNotify('Déjà dans ta liste');return false}if(FR.list.length>=8){frNotify('8 amis maximum : retire-en un d\'abord');return false}
+ FR.list.push({c,nm:(nm||'Ami').slice(0,14)});frSave();frOptIn();FR.rq=FR.rq.filter(r=>r.c!==c);if(!quiet)frSend(c,{t:'rq'});frNotify('Ami ajouté ! Il apparaît dès qu\'il est en ligne.');FR.pkey='';return true}
+function frRemove(c){FR.list=FR.list.filter(f=>f.c!==c);delete FR.pres[c];frSave();if(FR.party===c)FR.party='';FR.pkey=''}
+function frInvite(c){if(FR.party&&FR.party!==FR.code)return;if(frMembers().length>=3){frNotify('Groupe complet (4 joueurs)');return}FR.party=FR.code;frSend(c,{t:'inv'});frNotify('Invitation envoyée');FR.pkey=''}
+function frAccept(i){FR.inv=FR.inv.filter(x=>x.c!==i.c);frAdd(i.c,i.nm,true);FR.party=i.c;FR.lisT=Date.now();FR.pkey='';frNotify('Tu as rejoint le groupe de '+i.nm)}
+function frJoin(p){if(!frJoinable(p))return;const b=document.querySelector('#modes button[data-m="'+p.gm+'"]');if(!b)return;frOpen(false);b.click();$('code').value=p.rm;$('play').click()}
+function frOpen(v){FR.open=!!v;const P=$('frBox');if(!P)return;if(v){frOptIn();$('frNick').value=nick();FR.pkey='';FR.bkey=''}P.classList.toggle('on',!!v);if($('lbFr'))$('lbFr').setAttribute('aria-expanded',!!v);if(v)frStep()}
+function frBtn(t,fn,cls){const b=lbEl('button',null,cls||'frB',t);b.type='button';b.addEventListener('click',fn);return b}
+function frRender(lob){
+ const nb=FR.inv.length+FR.rq.length,bt=$('lbFrN');if(bt){bt.textContent=nb||'';bt.style.display=nb?'inline-block':'none'}
+ const B=$('frBan');if(!B)return;let kind='',d=null;
+ if(lob&&!FR.open){if(FR.inv.length){kind='inv';d=FR.inv[0]}else{const hp=FR.party&&FR.party!==FR.code?frFresh(FR.party):null;if(hp&&frJoinable(hp)){kind='go';d=hp}else if(FR.rq.length){kind='rq';d=FR.rq[0]}}}
+ const bk=kind+'|'+(d?d.c+(d.rm||'')+(d.gm||''):'');
+ if(bk!==FR.bkey){FR.bkey=bk;B.textContent='';B.classList.toggle('on',!!kind);
+  if(kind==='inv'){B.append(lbEl('span',null,null,d.nm+' t\'invite dans son groupe'),frBtn('Accepter',()=>frAccept(d)),frBtn('Refuser',()=>{FR.inv=FR.inv.filter(x=>x.c!==d.c)},'frB no'))}
+  else if(kind==='go'){B.append(lbEl('span',null,null,'Ton groupe joue à « '+frModeName(d.gm)+' »'),frBtn('Rejoindre !',()=>frJoin(d)))}
+  else if(kind==='rq'){B.append(lbEl('span',null,null,d.nm+' veut devenir ton ami'),frBtn('Ajouter',()=>frAdd(d.c,d.nm,true)),frBtn('Ignorer',()=>{FR.rq=FR.rq.filter(x=>x.c!==d.c)},'frB no'))}}
+ if(FR.open)frPanel()}
+function frPanel(){const D=$('frDyn');if(!D)return;
+ const rows=FR.list.map(f=>{const p=frFresh(f.c);return[f.c,f.nm,p?[p.st,p.gm,p.rm,p.hr,p.lv,p.pt,p.nm].join('|'):'off']});
+ const key=JSON.stringify([rows,FR.inv.map(i=>i.c),FR.rq.map(r=>r.c),FR.party,frMembers().map(m=>m.c),MP.code,GM,MP.room?1:0]);if(key===FR.pkey)return;FR.pkey=key;D.textContent='';
+ const row=(txt,...btns)=>{const r=lbEl('div',null,'frRow'),t=lbEl('div',null,'frT');t.append(typeof txt==='string'?document.createTextNode(txt):txt);r.append(t,...btns);return r};
+ for(const i of FR.inv)D.append(row(i.nm+' t\'invite dans son groupe',frBtn('Accepter',()=>frAccept(i)),frBtn('Refuser',()=>{FR.inv=FR.inv.filter(x=>x.c!==i.c);FR.pkey=''},'frB no')));
+ for(const r of FR.rq)D.append(row(r.nm+' veut devenir ton ami',frBtn('Ajouter',()=>frAdd(r.c,r.nm,true)),frBtn('Ignorer',()=>{FR.rq=FR.rq.filter(x=>x.c!==r.c);FR.pkey=''},'frB no')));
+ const mem=frMembers(),host=FR.party===FR.code;
+ if(FR.party){const hn=host?'toi':(mem[0]?mem[0].nm:'…');D.append(lbEl('div',null,'frH2','Ton groupe · chef : '+hn));
+  D.append(row(mem.length?'Avec toi : '+mem.map(m=>m.nm).join(', '):'Personne d\'autre pour l\'instant',frBtn(host?'Dissoudre':'Quitter',()=>{FR.party='';FR.pkey=''},'frB no')));
+  D.append(lbEl('p',null,'frHint',host?'Choisis un mode en ligne et appuie sur JOUER : ton groupe reçoit un bouton pour te rejoindre.':'Le chef choisit le mode : tu recevras un bouton « Rejoindre » dans le lobby.'))}
+ D.append(lbEl('div',null,'frH2','Mes amis ('+FR.list.length+'/8)'));
+ if(!FR.list.length)D.append(lbEl('p',null,'frHint','Pas encore d\'ami : donne-leur ton code, ou entre le leur ci-dessus.'));
+ for(const f of FR.list){const p=frFresh(f.c),r=lbEl('div',null,'frRow'),t=lbEl('div',null,'frT'),dot=lbEl('i',null,'frDot '+(p?(p.st==='g'?'game':'on'):'off'));
+  let s='Hors ligne';if(p){const hn=frHero(p.hr).name;s=p.st==='g'?(p.rm&&FRMULTI.includes(p.gm)?'En partie · '+frModeName(p.gm):'En solo'):'Dans le lobby';s+=' · '+hn+' · niv. '+p.lv}
+  t.append(dot,lbEl('b',null,null,p?p.nm:f.nm),lbEl('small',null,null,s));r.append(t);
+  if(p&&p.pt===FR.code&&FR.party===FR.code)r.append(lbEl('span',null,'frTag','Dans ton groupe'));
+  else{if(p&&p.st==='l'&&(!FR.party||host)&&mem.length<3&&p.pt!==FR.code)r.append(frBtn('Inviter',()=>frInvite(f.c)));if(frJoinable(p))r.append(frBtn('Rejoindre',()=>frJoin(p)))}
+  r.append(frBtn('✕',()=>frRemove(f.c),'frB no x'));r.lastChild.setAttribute('aria-label','Retirer '+f.nm);D.append(r)}
+ if(MP.mode==='multi'){const c=codeVal();D.append(lbEl('div',null,'frH2','Sans être amis : le code de partie'),row('Mode « '+frModeName(GM)+' » · code « '+c+' ». Dis-le à n\'importe qui : il le tape dans « Code de la partie » et vous êtes ensemble.',frBtn('Copier',()=>{try{navigator.clipboard&&navigator.clipboard.writeText(c)}catch(e){}frNotify('Code « '+c+' » copié')})))}}
+function frStep(){try{if(FR.dead)return;const lob=lbActive(),now=Date.now();
+ if(FR.on)frOwn();
+ if(FR.own)FR.own.presence(frPres());
+ frListen(FR.on&&!!FR.own&&(lob||FR.open));
+ if(FR.pend&&lob){const a=FR.pend;FR.pend='';frAdd(a,'Ami');frOpen(true)}
+ FR.inv=FR.inv.filter(i=>now-i.t<60000);
+ for(const f of FR.list){const p=FR.pres[f.c];if(p&&p.nm&&p.nm!==f.nm){f.nm=p.nm;frSave()}}
+ if(FR.party&&FR.party!==FR.code){if(!FR.list.some(f=>f.c===FR.party))FR.party='';else if(FR.lis&&now-FR.lisT>6000){const hp=FR.pres[FR.party];if(!hp||now-hp.t>9000||hp.pt!==FR.party){FR.party='';frNotify('Ton groupe est dissous')}}}
+ frRender(lob)}catch(e){console.error(e)}}
+function frBuild(){const O=$('over');if(!O||$('frBox'))return;
+ const css=lbEl('style');css.textContent=`
+#lbFr{all:unset;cursor:pointer;font:15px Bungee,sans-serif;color:#10204a;background:#fff;padding:9px 14px 7px;transform:skewX(-8deg);box-shadow:0 3px 0 #9fb4d6;margin:0 8px 0 4px;white-space:nowrap}
+#lbFr:hover{background:#ffe95a}#lbFr:focus-visible{outline:3px solid #ffd400;outline-offset:2px}
+#lbFrN{display:none;margin-left:6px;background:#e6261f;color:#fff;font:700 12px Figtree,sans-serif;padding:2px 7px;border-radius:9px;font-style:normal}
+#frBox{display:none;position:absolute;right:14px;top:74px;width:min(390px,94vw);max-height:calc(100% - 92px);z-index:6;pointer-events:auto;position:absolute;background:linear-gradient(180deg,#0d5fd8f4,#0a47b0f4);border:2px solid #ffffff44;box-shadow:0 10px 30px #0008,inset 0 1px 0 #ffffff40;color:#fff;padding:14px;overflow:auto;text-align:left;border-radius:4px;font:500 13px/1.35 Figtree,sans-serif}
+#frBox.on{display:block}
+#frBox .frHd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}#frBox .frHd b{font:20px Bungee,sans-serif;color:#ffd400}
+#frBox .frMe{background:#062a74aa;border:2px solid #ffffff30;padding:8px 10px;margin-bottom:8px}#frBox .frMe small{display:block;color:#cfe6ff;font-weight:700}
+#frCode{font:26px Bungee,sans-serif;letter-spacing:3px;color:#fff;margin:2px 0 6px;user-select:all}
+#frBox label{display:block;font-weight:700;font-size:12px;margin:6px 0 2px}
+#frBox input{box-sizing:border-box;width:100%;padding:8px;border:2px solid #ffffff50;background:#062a74aa;color:#fff;font:600 15px Figtree,sans-serif;text-transform:none}
+#frBox .frAdd{display:flex;gap:6px;margin:8px 0}#frBox .frAdd input{text-transform:uppercase;letter-spacing:2px}
+#frBox .frB{all:unset;cursor:pointer;box-sizing:border-box;font:13px Bungee,sans-serif;color:#10204a;background:#ffd400;padding:7px 10px 5px;white-space:nowrap;box-shadow:0 2px 0 #a37a00}
+#frBox .frB:hover{filter:brightness(1.08)}#frBox .frB:focus-visible{outline:3px solid #fff}#frBox .frB.no{background:#cfe6ff;box-shadow:0 2px 0 #7f9cc4}#frBox .frB.x{padding:7px 8px 5px}
+#frBox .frH2{font:15px Bungee,sans-serif;color:#ffd400;margin:12px 0 4px}
+#frBox .frRow{display:flex;align-items:center;gap:6px;background:#062a7488;border:1px solid #ffffff26;padding:6px 8px;margin-bottom:4px}
+#frBox .frT{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px}#frBox .frT b{font-size:14px}#frBox .frT small{width:100%;color:#cfe6ff;font-size:11px}
+#frBox .frDot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#7f8da8;align-self:center}#frBox .frDot.on{background:#3ddc6a;box-shadow:0 0 6px #3ddc6a}#frBox .frDot.game{background:#ffb02e;box-shadow:0 0 6px #ffb02e}
+#frBox .frTag{font-weight:700;color:#3ddc6a;font-size:12px}#frBox .frHint{margin:4px 0;color:#cfe6ff;font-size:12px}
+#frBan{display:none;position:absolute;left:50%;top:76px;transform:translateX(-50%);z-index:6;pointer-events:auto;align-items:center;gap:8px;max-width:94vw;background:#10204a;border:2px solid #ffd400;box-shadow:0 8px 24px #000a;color:#fff;padding:8px 10px;font:700 14px Figtree,sans-serif}
+#frBan.on{display:flex}#frBan .frB{all:unset;cursor:pointer;font:13px Bungee,sans-serif;color:#10204a;background:#ffd400;padding:7px 10px 5px;white-space:nowrap;box-shadow:0 2px 0 #a37a00}#frBan .frB.no{background:#cfe6ff;box-shadow:0 2px 0 #7f9cc4}#frBan .frB:focus-visible{outline:3px solid #fff}
+@media (max-width:480px){#lbFr{font-size:12px;padding:8px 9px 6px;margin:0 4px 0 0}#frBan{flex-wrap:wrap;justify-content:center;text-align:center}}`;
+ document.head.append(css);
+ const P=lbEl('div','frBox');P.setAttribute('role','dialog');P.setAttribute('aria-label','Amis');
+ const hd=lbEl('div',null,'frHd'),x=frBtn('Fermer',()=>frOpen(false),'frB no');hd.append(lbEl('b',null,null,'Amis'),x);
+ const me=lbEl('div',null,'frMe');me.append(lbEl('small',null,null,'Ton code ami'),lbEl('div','frCode',null,FR.code));
+ const cb=lbEl('div');cb.style.cssText='display:flex;gap:6px;flex-wrap:wrap';
+ cb.append(frBtn('Copier le code',()=>{try{navigator.clipboard&&navigator.clipboard.writeText(FR.code)}catch(e){}frNotify('Code ami copié : '+FR.code)}),
+  frBtn('Copier le lien',()=>{const u=location.origin+location.pathname+'?ami='+FR.code;try{navigator.clipboard&&navigator.clipboard.writeText(u)}catch(e){}frNotify('Lien copié : ton ami n\'a qu\'à l\'ouvrir')}));me.append(cb);
+ const nl=lbEl('label',null,null,'Ton pseudo'),ni=lbEl('input','frNick');ni.maxLength=14;ni.autocomplete='off';nl.htmlFor='frNick';
+ ni.addEventListener('input',()=>{$('nick').value=ni.value;try{localStorage.setItem('ls-nick',ni.value)}catch(e){}FR.pkey=''});
+ const ad=lbEl('div',null,'frAdd'),ai=lbEl('input','frIn');ai.maxLength=6;ai.placeholder='Code d\'un ami';ai.autocomplete='off';ai.setAttribute('aria-label','Code ami à ajouter');
+ const go=()=>{if(frAdd(ai.value,'Ami'))ai.value=''};ai.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')go()});ni.addEventListener('keydown',e=>e.stopPropagation());ad.append(ai,frBtn('Ajouter',go));
+ P.append(hd,me,nl,ni,ad,lbEl('div','frDyn'));
+ P.addEventListener('keyup',e=>e.stopPropagation());
+ O.append(P,lbEl('div','frBan'));
+ const top=$('lbTop'),lv=$('lbLv');if(top){const fb=lbEl('button','lbFr');fb.type='button';fb.dataset.snd='ui_open';fb.setAttribute('aria-expanded','false');fb.append('Amis',lbEl('i','lbFrN'));fb.addEventListener('click',()=>frOpen(!FR.open));top.insertBefore(fb,lv)}
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&FR.open){frOpen(false);sfx('ui_close')}});
+ // groupe : le chef qui lance un mode en ligne depuis la salle par défaut passe sur une salle à lui, pour ne pas tomber sur des inconnus
+ $('play').addEventListener('click',()=>{if(FR.party===FR.code&&MP.mode==='multi'&&frMembers().length&&($('code').value||'').trim().toLowerCase()==='salle-101')$('code').value='g'+FR.code.toLowerCase()},true);
+ setInterval(frStep,300)}
+frBuild();
 function fxTick(dt){if(SLT>0){SLT-=dt;const a=Math.max(0,SLT/.2);SLASH.material.opacity=a*.9;SLASH.scale.setScalar(1.25-a*.35);SLASH.rotation.z+=dt*(SLASH.rotation.z>0?-5:5)}else SLASH.material.opacity=0}
 // ---------- Boucle ----------
 const QUAL={hi:true,user:false,ultra:false};try{const q=localStorage.getItem('ls-q');if(q){QUAL.hi=q!=='lo';QUAL.mid=q==='mid';QUAL.ultra=q==='ultra';QUAL.user=true}else{const hc=navigator.hardwareConcurrency||8,dm=navigator.deviceMemory||8,touch=matchMedia('(pointer:coarse)').matches;QUAL.hi=!(hc<=2||dm<=2||touch)}}catch(e){}
